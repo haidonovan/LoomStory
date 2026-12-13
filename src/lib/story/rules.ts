@@ -22,10 +22,9 @@ export interface RuleSection {
 }
 
 const HIERARCHY_RAW: { type: NodeType; label: string; rule: string }[] = [
-  { type: 'series', label: 'Series', rule: 'Chains multiple Arcs — your whole saga.' },
-  { type: 'arc', label: 'Arc', rule: '1–6 volumes. One complete, medium 3-act story.' },
-  { type: 'volume', label: 'Volume', rule: 'One book. Completes a major milestone. 5–30 chapters.' },
-  { type: 'act', label: 'Act', rule: '3 acts per volume — and Act 2 is always the longest.' },
+  { type: 'series', label: 'Series', rule: 'A Series can contain multiple Arcs.' },
+  { type: 'arc', label: 'Arc', rule: 'One story unit, made of exactly three Acts.' },
+  { type: 'act', label: 'Act', rule: 'Three Acts per Arc; Act 2 is the longest.' },
   { type: 'chapter', label: 'Chapter', rule: '1–5 scenes. A group of scenes ending on a turning point or hook.' },
   { type: 'bigp', label: 'Big P', rule: 'One scene: 1,500–2,500 words. Numbered 1–10 — "10 is the end".' },
   { type: 'smallp', label: 'Small P', rule: 'Grows out of one beat of its parent P. Numbered parent.beat, like 1.3.' },
@@ -40,7 +39,7 @@ export const RULE_SECTIONS: RuleSection[] = [
     icon: 'RefreshCw',
     title: 'The Beat Engine — never get writer’s block',
     summary:
-      'Every level of the tree runs the exact same engine, just scaled up or down. Zoom out to plan a Volume (Big Goal → Big Conflict → Big Result); zoom in to write a single Beat (Small Desire → Small Obstacle → Small Result).',
+      'Every level of the tree runs the exact same engine, just scaled up or down. Zoom out to plan an Arc (Big Goal → Big Conflict → Big Result); zoom in to write a single Beat (Small Desire → Small Obstacle → Small Result).',
     lines: [
       'Situation — open the beat: where we are, what is happening now.',
       'Desire / Goal — what the character wants in this beat.',
@@ -76,8 +75,8 @@ export const RULE_SECTIONS: RuleSection[] = [
     icon: 'Sigma',
     title: 'The Story Math',
     lines: [
-      '1 Arc = 1–6 volumes, one medium 3-act story.',
-      '1 Act = 7–10 chapters. 1 Volume = 5–30 chapters.',
+      '1 Arc contains exactly 3 Acts.',
+      '1 Act = 7–10 chapters.',
       '1 Chapter = max 5 Big P = 5 scenes, ending on a hook.',
       '1 Big P = 1 scene of 1,500–2,500 words.',
       '1 Big P = 3–6 Small P = 3–6 beats.',
@@ -110,7 +109,7 @@ export const RULE_SECTIONS: RuleSection[] = [
     icon: 'Network',
     title: 'Why this tree works',
     summary:
-      'Because every single level uses the same engine (Goal → Conflict → Change/Result), you always know what to write next. The structure is the exact blueprint professional novelists use: Series → Arc → Volume → Act → Chapter → Scene → Beat.',
+      'Because every single level uses the same engine (Goal → Conflict → Change/Result), you always know what to write next. The structure is: Series → Arc → Act → Chapter → Scene → Beat.',
     lines: [],
   },
 ];

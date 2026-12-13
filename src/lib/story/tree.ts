@@ -4,16 +4,24 @@
 
 import {
   BIG_P_MAX,
+  CHILD_LIMIT,
   CHILD_TYPE,
   LABEL_DEFAULTS,
   LABEL_DIGIT,
   TYPE_NAME,
   genId,
   isPType,
+  prototypeGuidance,
   type LabelKind,
   type NodeType,
   type StoryNode,
 } from './types';
+
+function prototypeFields(parent: StoryNode, type: NodeType, labelKind?: LabelKind) {
+  return parent.prototype
+    ? { prototype: true, ...prototypeGuidance(type, labelKind), goalChecked: false }
+    : {};
+}
 
 export function siblingsOf(data: Record<string, StoryNode>, parentId: string): StoryNode[] {
   return Object.values(data)
@@ -22,12 +30,42 @@ export function siblingsOf(data: Record<string, StoryNode>, parentId: string): S
 }
 
 export function nextName(type: NodeType, siblings: StoryNode[]): string {
+  if (type === 'act') {
+    const used = new Set(
+      siblings
+        .filter((s) => s.type === 'act')
+        .map((s) => /^Act\s+(\d+)$/i.exec(s.text)?.[1])
+        .filter((n): n is string => !!n)
+        .map(Number),
+    );
+    let number = 1;
+    while (used.has(number)) number++;
+    return `Act ${number}`;
+  }
   const sameType = siblings.filter((s) => s.type === type).length;
   return `${TYPE_NAME[type]} ${sameType + 1}`;
 }
 
 export function childTypeOf(parentType: NodeType): NodeType | null {
   return CHILD_TYPE[parentType] ?? null;
+}
+
+export function canAddChild(data: Record<string, StoryNode>, parentId: string): boolean {
+  const parent = data[parentId];
+  if (!parent) return false;
+  if (parent.type === 'label') return !grownPOf(data, parentId);
+  if (parent.type === 'bigp' || parent.type === 'smallp') return false;
+
+  const childType = childTypeOf(parent.type);
+  if (!childType) return false;
+  if (parent.type === 'chapter') {
+    return siblingsOf(data, parentId).filter((s) => s.type === 'bigp').length < BIG_P_MAX;
+  }
+  const limit = CHILD_LIMIT[parent.type];
+  if (limit !== undefined) {
+    return siblingsOf(data, parentId).filter((s) => s.type === childType).length < limit;
+  }
+  return true;
 }
 
 /**
@@ -96,7 +134,7 @@ export function planAddChild(
   parentId: string,
 ): NewNodePlan | null {
   const parent = data[parentId];
-  if (!parent) return null;
+  if (!parent || !canAddChild(data, parentId)) return null;
 
   // --- the P rule: a smaller P grows out of one of the five beats --------
   if (parent.type === 'label') {
@@ -114,6 +152,7 @@ export function planAddChild(
       parentId,
       type: 'smallp',
       text: `Small P ${num}`,
+      ...prototypeFields(parent, 'smallp'),
       order: 0,
       collapsed: false,
       status: 'idea',
@@ -124,6 +163,7 @@ export function planAddChild(
       type: 'label',
       labelKind: l.kind as LabelKind,
       text: l.text,
+      ...prototypeFields(node, 'label', l.kind),
       order: i,
       status: 'idea',
     }));
@@ -151,6 +191,7 @@ export function planAddChild(
     parentId,
     type: ct,
     text: nextName(ct, siblings),
+    ...prototypeFields(parent, ct),
     order,
     collapsed: false,
     status: 'idea',
@@ -166,6 +207,7 @@ export function planAddChild(
         type: 'label',
         labelKind: l.kind as LabelKind,
         text: l.text,
+        ...prototypeFields(node, 'label', l.kind),
         order: i,
         status: 'idea',
       });

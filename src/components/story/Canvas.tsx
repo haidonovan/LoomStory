@@ -27,7 +27,6 @@ const nodeTypes = { story: StoryNodeCard } as unknown as NodeTypes;
 const MINIMAP_COLORS: Record<string, string> = {
   series: '#a78bfa',
   arc: '#e879f9',
-  volume: '#22d3ee',
   act: '#2dd4bf',
   chapter: '#a3e635',
   bigp: '#fbbf24',
@@ -38,6 +37,7 @@ const MINIMAP_COLORS: Record<string, string> = {
   change: '#c084fc',
   result: '#34d399',
   label: '#94a3b8',
+  guidance: '#f8fafc',
 };
 
 function StoryMiniMap() {

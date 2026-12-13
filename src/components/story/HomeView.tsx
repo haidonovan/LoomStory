@@ -71,7 +71,7 @@ export function HomeView({ onOpen }: { onOpen: (id: string) => void }) {
   const [maps, setMaps] = useState<MapMeta[] | null>(null);
   const [creating, setCreating] = useState(false);
   const [newName, setNewName] = useState('');
-  const [template, setTemplate] = useState<'story' | 'blank'>('story');
+  const [template, setTemplate] = useState<'story' | 'blank' | 'sanderson-prototype'>('story');
   const [busy, setBusy] = useState(false);
   const [pendingDelete, setPendingDelete] = useState<MapMeta | null>(null);
   const [renaming, setRenaming] = useState<{ id: string; name: string } | null>(null);
@@ -229,7 +229,7 @@ export function HomeView({ onOpen }: { onOpen: (id: string) => void }) {
             {
               icon: Network,
               title: 'A tree that follows the rules',
-              body: 'Series → Arc → Volume → Act → Chapter → Big P → beats. Add a child and the engine attaches the right 5 beats automatically.',
+              body: 'Series → Arc → three Acts → Chapters → Big P → beats. Add a child and the engine attaches the right 5 beats automatically.',
               color: '#a78bfa',
             },
             {
@@ -357,20 +357,26 @@ export function HomeView({ onOpen }: { onOpen: (id: string) => void }) {
             className="border-white/15 bg-white/5 text-slate-100 placeholder:text-slate-500 focus-visible:ring-violet-400/50"
             onKeyDown={(e) => e.key === 'Enter' && !busy && void create()}
           />
-          <div className="grid grid-cols-2 gap-2.5">
+          <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
             {(
               [
                 {
                   key: 'story' as const,
                   icon: Network,
                   title: 'Story Tree',
-                  body: 'Your full hierarchy pre-built: 3 arcs, 12 volumes, acts, chapters and a worked-out Big P with beats.',
+                  body: 'A sample story with 3 Arcs, 3 Acts in each, chapters and a worked-out Big P with beats.',
                 },
                 {
                   key: 'blank' as const,
                   icon: FilePlus2,
                   title: 'Blank',
                   body: 'Just a Series card. Grow the tree level by level with the + button.',
+                },
+                {
+                  key: 'sanderson-prototype' as const,
+                  icon: Sparkles,
+                  title: 'Lecture 3 Prototype',
+                  body: 'A separate three-Act story map with one clear lesson on each step.',
                 },
               ]
             ).map((t) => (

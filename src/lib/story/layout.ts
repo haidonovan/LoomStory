@@ -47,6 +47,7 @@ export function estimateHeight(n: StoryNode): number {
   const text = (n.text ?? '').replace(/\*\*|__|~~|==|\*/g, '');
   let lines = 0;
   for (const raw of text.split('\n')) lines += Math.max(1, Math.ceil((raw.length || 1) / cpl));
+  if (n.type === 'guidance') return Math.min(360, Math.max(190, 150 + Math.max(0, lines - 2) * 16));
   if (n.type === 'label') return Math.min(160, Math.max(44, 26 + lines * 17));
   return Math.min(280, Math.max(74, 46 + lines * 19));
 }

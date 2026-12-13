@@ -26,7 +26,7 @@ import {
   isPType,
   nodeColor,
 } from '@/lib/story/types';
-import { grownPOf, pNumberOf } from '@/lib/story/tree';
+import { canAddChild, grownPOf, pNumberOf, siblingsOf } from '@/lib/story/tree';
 import { renderRich } from '@/lib/story/richtext';
 
 export function Inspector() {
@@ -56,22 +56,17 @@ export function Inspector() {
   const labelDigit = node.type === 'label' && node.labelKind ? LABEL_DIGIT[node.labelKind] : null;
   const labelHostNum = node.type === 'label' && node.parentId ? pNumberOf(data, node.parentId) : null;
   const labelNextNum = labelDigit ? `${labelHostNum ?? '1'}.${labelDigit}` : null;
-  const bigPCount = node.type === 'chapter'
-    ? Object.values(data).filter((n) => n.parentId === node.id && n.type === 'bigp').length
+  const canGrow = canAddChild(data, node.id);
+  const actCount = node.type === 'arc'
+    ? siblingsOf(data, node.id).filter((s) => s.type === 'act').length
     : 0;
-  const canGrow =
-    node.type === 'label'
-      ? !grown
-      : node.type === 'bigp' || node.type === 'smallp'
-        ? false
-        : node.type === 'chapter'
-          ? bigPCount < BIG_P_MAX
-          : true;
   const addTitle = !canGrow
     ? node.type === 'bigp' || node.type === 'smallp'
       ? 'More story lives inside one of the five beats — click + on a beat card'
       : node.type === 'chapter'
         ? `Big Ps stop at ${BIG_P_MAX} — "10 is the end"`
+        : node.type === 'arc'
+          ? 'An Arc has exactly three Acts'
         : `This beat already grew Small P ${grownNum ?? ''} — jump to it on the canvas`
     : node.type === 'label'
       ? labelNextNum
@@ -79,6 +74,8 @@ export function Inspector() {
         : 'Grow the next smaller P from this beat'
       : node.type === 'chapter'
         ? `Add Big P (with its 5 beats) — max ${BIG_P_MAX}`
+        : node.type === 'arc'
+          ? `Add Act ${actCount + 1} of 3`
         : `Add ${TYPE_NAME[node.type] === 'Series' ? 'Arc' : 'child'} according to the rules`;
 
   const ancestors: string[] = [];

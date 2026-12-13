@@ -1,15 +1,16 @@
 import { NextResponse } from 'next/server';
 import type { Prisma } from '@prisma/client';
 import { db } from '@/lib/db';
-import { buildBlankSeed, buildStoryTreeSeed } from '@/lib/story/seed';
+import { buildBlankSeed, buildSandersonPrototypeSeed, buildStoryTreeSeed } from '@/lib/story/seed';
+import { mergeLegacyVolumeNodes } from '@/lib/story/migrations';
 import type { StoryNode } from '@/lib/story/types';
 
 export const dynamic = 'force-dynamic';
 
 function countNodes(raw: unknown): number {
-  if (Array.isArray(raw)) return raw.length;
-  const nodes = (raw as { nodes?: unknown } | null)?.nodes;
-  if (Array.isArray(nodes)) return nodes.length;
+  const nodes = Array.isArray(raw) ? raw : (raw as { nodes?: unknown } | null)?.nodes;
+  const migrated = mergeLegacyVolumeNodes(nodes);
+  if (Array.isArray(migrated)) return migrated.length;
   return 0;
 }
 
@@ -43,14 +44,15 @@ export async function GET() {
 }
 
 function sanitizeNodes(raw: unknown): StoryNode[] | null {
-  if (!Array.isArray(raw)) return null;
+  const migrated = mergeLegacyVolumeNodes(raw);
+  if (!Array.isArray(migrated)) return null;
   const out: StoryNode[] = [];
-  for (const r of raw) {
+  for (const r of migrated) {
     if (!r || typeof r !== 'object') return null;
     const n = r as Record<string, unknown>;
     if (typeof n.id !== 'string' || typeof n.text !== 'string') return null;
     const type = n.type as StoryNode['type'];
-    if (!['series', 'arc', 'volume', 'act', 'chapter', 'bigp', 'smallp', 'label'].includes(type)) {
+    if (!['series', 'arc', 'act', 'chapter', 'bigp', 'smallp', 'label', 'guidance'].includes(type)) {
       return null;
     }
     out.push({
@@ -59,6 +61,23 @@ function sanitizeNodes(raw: unknown): StoryNode[] | null {
       type,
       labelKind: typeof n.labelKind === 'string' ? (n.labelKind as StoryNode['labelKind']) : undefined,
       text: n.text,
+      prototype: n.prototype === true,
+      goal: typeof n.goal === 'string' ? n.goal : undefined,
+      goalChecked: n.goalChecked === true,
+      condition: typeof n.condition === 'string' ? n.condition : undefined,
+      guidanceNotes: typeof n.guidanceNotes === 'string' ? n.guidanceNotes : undefined,
+      checklist: Array.isArray(n.checklist)
+        ? n.checklist
+            .filter((item): item is Record<string, unknown> => !!item && typeof item === 'object')
+            .slice(0, 40)
+            .filter((item) => typeof item.id === 'string' && typeof item.text === 'string')
+            .map((item) => ({
+              id: (item.id as string).slice(0, 100),
+              text: (item.text as string).slice(0, 240),
+              checked: item.checked === true,
+              source: item.source === 'ai' ? 'ai' as const : 'manual' as const,
+            }))
+        : undefined,
       collapsed: !!n.collapsed,
       color: typeof n.color === 'string' ? n.color : null,
       status: n.status === 'draft' || n.status === 'done' ? n.status : 'idea',
@@ -81,6 +100,8 @@ export async function POST(request: Request) {
   const imported = sanitizeNodes(body.data?.nodes);
   if (imported) {
     doc = body.data?.viewport ? { nodes: imported, viewport: body.data.viewport } : { nodes: imported };
+  } else if (body.template === 'sanderson-prototype') {
+    doc = { nodes: buildSandersonPrototypeSeed() };
   } else if (body.template === 'blank') {
     doc = { nodes: buildBlankSeed() };
   } else {

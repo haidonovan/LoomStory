@@ -16,7 +16,7 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "Storyloom — Rule-Tree Mind Maps for Novelists",
   description:
-    "Plan your novel on an auto-arranging story tree: Series → Arc → Volume → Act → Chapter → Big P → beats. Pan, zoom, write, and let the map organize itself.",
+    "Plan your novel on an auto-arranging story tree: Series → Arc → three Acts → Chapter → Big P → beats. Pan, zoom, write, and let the map organize itself.",
   keywords: ["novel writing", "mind map", "story structure", "story tree", "beat sheet", "writing tool"],
   icons: {
     icon: "https://z-cdn.chatglm.cn/z-ai/static/logo.svg",

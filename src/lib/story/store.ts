@@ -60,6 +60,7 @@ interface StoryState {
   nodes: StoryRFNode[];
   edges: Edge[];
   selectedId: string | null;
+  guidanceNodeId: string | null;
   editingId: string | null;
   saveStatus: SaveStatus;
   minimapOpen: boolean;
@@ -84,6 +85,7 @@ interface StoryState {
   toggleMinimap: () => void;
 
   select: (id: string | null) => void;
+  toggleNodeGuidance: (id: string) => void;
   startEdit: (id: string | null) => void;
   commitEdit: (id: string, text: string) => void;
   addChild: (parentId: string) => void;
@@ -122,6 +124,42 @@ function fitSoon(duration = 550) {
   }, 70);
 }
 
+function dataWithGuidance(
+  data: Record<string, StoryNode>,
+  guidanceNodeId: string | null,
+): Record<string, StoryNode> {
+  const owner = guidanceNodeId ? data[guidanceNodeId] : null;
+  if (!owner?.prototype) return data;
+  const siblingOrder = Object.values(data)
+    .filter((node) => node.parentId === owner.id)
+    .reduce((max, node) => Math.max(max, node.order), -1);
+  const id = `guidance-${owner.id}`;
+  const noteText = [
+    owner.goal,
+    owner.condition,
+    owner.guidanceNotes,
+    ...(owner.checklist ?? []).map((item) => item.text),
+  ].filter(Boolean).join('\n');
+  return {
+    ...data,
+    [id]: {
+      id,
+      parentId: owner.id,
+      type: 'guidance',
+      text: noteText,
+      prototype: true,
+      goal: owner.goal,
+      goalChecked: owner.goalChecked,
+      condition: owner.condition,
+      guidanceNotes: owner.guidanceNotes,
+      checklist: owner.checklist,
+      order: siblingOrder + 1,
+      collapsed: false,
+      status: 'idea',
+    },
+  };
+}
+
 function easeOutCubic(t: number) {
   return 1 - Math.pow(1 - t, 3);
 }
@@ -130,12 +168,13 @@ export const useStoryStore = create<StoryState>((set, get) => {
   // ----- layout + render pipeline -------------------------------------------
 
   const pushNodes = () => {
-    const { data, rootId, selectedId, editingId } = get();
+    const { data, rootId, selectedId, editingId, guidanceNodeId } = get();
     if (!rootId) return;
+    const renderData = dataWithGuidance(data, guidanceNodeId);
 
     // children map + visibility walk
     const childrenMap = new Map<string, StoryNode[]>();
-    for (const n of Object.values(data)) {
+    for (const n of Object.values(renderData)) {
       if (!n.parentId) continue;
       const arr = childrenMap.get(n.parentId);
       if (arr) arr.push(n);
@@ -149,7 +188,7 @@ export const useStoryStore = create<StoryState>((set, get) => {
       if (c !== undefined) return c;
       let count = 0;
       for (const k of childrenMap.get(id) ?? []) {
-        count += 1 + descOf(k.id);
+        if (k.type !== 'guidance') count += 1 + descOf(k.id);
       }
       descCache.set(id, count);
       return count;
@@ -163,7 +202,7 @@ export const useStoryStore = create<StoryState>((set, get) => {
       const id = stack.pop()!;
       if (seen.has(id)) continue;
       seen.add(id);
-      const n = data[id];
+      const n = renderData[id];
       if (!n) continue;
       const kids = childrenMap.get(id) ?? [];
       const showKids = !n.collapsed;
@@ -173,14 +212,14 @@ export const useStoryStore = create<StoryState>((set, get) => {
         position: currentPos[id] ?? { x: 0, y: 0 },
         width: NODE_WIDTH[n.type],
         draggable: false,
-        selectable: true,
+        selectable: n.type !== 'guidance',
         sourcePosition: Position.Right,
         targetPosition: Position.Left,
         selected: id === selectedId,
         data: {
           node: n,
           isRoot: id === rootId,
-          childCount: kids.length,
+          childCount: kids.filter((kid) => kid.type !== 'guidance').length,
           descCount: descOf(id),
           editing: id === editingId,
           selected: id === selectedId,
@@ -205,8 +244,8 @@ export const useStoryStore = create<StoryState>((set, get) => {
   };
 
   const relayout = (opts: { animate?: boolean; fit?: boolean } = {}) => {
-    const { data } = get();
-    const result = computeLayout(data, heights);
+    const { data, guidanceNodeId } = get();
+    const result = computeLayout(dataWithGuidance(data, guidanceNodeId), heights);
     const target = result.positions;
     if (Object.keys(target).length === 0) {
       currentPos = {};
@@ -324,6 +363,7 @@ export const useStoryStore = create<StoryState>((set, get) => {
     nodes: [],
     edges: [],
     selectedId: null,
+    guidanceNodeId: null,
     editingId: null,
     saveStatus: 'idle',
     minimapOpen: true,
@@ -347,6 +387,7 @@ export const useStoryStore = create<StoryState>((set, get) => {
         data,
         rootId: root?.id ?? null,
         selectedId: null,
+        guidanceNodeId: null,
         editingId: null,
         saveStatus: 'idle',
         nodes: [],
@@ -387,6 +428,7 @@ export const useStoryStore = create<StoryState>((set, get) => {
         nodes: [],
         edges: [],
         selectedId: null,
+        guidanceNodeId: null,
         editingId: null,
         saveStatus: 'idle',
         zoom: 1,
@@ -467,6 +509,21 @@ export const useStoryStore = create<StoryState>((set, get) => {
       if (get().selectedId === id) return;
       set({ selectedId: id });
       pushNodes();
+    },
+
+    toggleNodeGuidance: (id) => {
+      const state = get();
+      if (state.guidanceNodeId === id) {
+        set({ guidanceNodeId: null });
+      } else {
+        const owner = state.data[id];
+        const data = owner?.collapsed
+          ? { ...state.data, [id]: { ...owner, collapsed: false } }
+          : state.data;
+        set({ guidanceNodeId: id, data });
+        if (data !== state.data) scheduleSave();
+      }
+      relayout({ animate: true });
     },
 
     startEdit: (id) => {
@@ -672,6 +729,12 @@ export const useStoryStore = create<StoryState>((set, get) => {
             type: n.type,
             labelKind: n.labelKind,
             text: n.text,
+            prototype: n.prototype ?? false,
+            goal: n.goal,
+            goalChecked: n.goalChecked ?? false,
+            condition: n.condition,
+            guidanceNotes: n.guidanceNotes,
+            checklist: n.checklist,
             collapsed: !!n.collapsed,
             color: n.color ?? null,
             status: n.status ?? 'idea',
