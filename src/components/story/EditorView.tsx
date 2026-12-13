@@ -12,10 +12,11 @@ import { TopBar } from './TopBar';
 import { Inspector } from './Inspector';
 import { HistoryPanel } from './HistoryPanel';
 import { RulesSheet } from './RulesSheet';
+import { CanvasBackgroundLayer } from './CanvasBackgroundLayer';
 
 function AuroraBackdrop() {
   return (
-    <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden>
+    <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden" aria-hidden>
       <div
         className="absolute -left-40 -top-40 h-[540px] w-[540px] rounded-full opacity-25 blur-3xl"
         style={{ background: 'radial-gradient(circle, rgba(167,139,250,.5), transparent 65%)' }}
@@ -207,9 +208,12 @@ export function EditorView({ mapId, onExit }: { mapId: string; onExit: () => voi
   }
 
   return (
-    <div className="relative h-full">
+    <div className="relative isolate h-full overflow-hidden">
       <AuroraBackdrop />
-      <Canvas />
+      <CanvasBackgroundLayer />
+      <div className="relative z-20 h-full">
+        <Canvas />
+      </div>
       <TopBar onExit={onExit} />
       <Inspector />
       <HistoryPanel />

@@ -38,6 +38,7 @@ export interface StoryNode {
   goal?: string;
   goalChecked?: boolean;
   condition?: string;
+  conditionChecks?: boolean[];
   /** Writer notes/checklist attached to a prototype guidance card. */
   guidanceNotes?: string;
   checklist?: GuidanceChecklistItem[];
@@ -57,6 +58,14 @@ export interface Viewport {
   x: number;
   y: number;
   zoom: number;
+}
+
+export interface CanvasBackground {
+  src: string;
+  kind: 'image' | 'video';
+  name: string;
+  /** Dark overlay from 0 (none) to 0.7, to keep nodes readable. */
+  dim: number;
 }
 
 export interface MindmapData {
@@ -172,8 +181,8 @@ export function prototypeGuidance(type: NodeType, labelKind?: LabelKind): { goal
   const guidance: Record<NodeType, { goal: string; condition: string }> = {
     series: { goal: 'Guide the full story.', condition: 'Use the review checklist only when revising.' },
     arc: { goal: 'Resolve one central story question.', condition: 'Build the Arc from three Acts.' },
-    act: { goal: 'Move the Arc toward its resolution.', condition: 'Treat story beats as flexible checkpoints.' },
-    chapter: { goal: 'Advance the current Act.', condition: 'Give this step one clear job; adapt it to the story.' },
+    act: { goal: 'Move the Arc toward its resolution.', condition: 'Treat story-circle moments and story beats as flexible checkpoints; change or skip a beat when it weakens the story.' },
+    chapter: { goal: 'Advance the current Act through one cause-and-effect story beat.', condition: 'Show what the protagonist wants or needs; make the event change the situation; carry its consequence into the next beat; use story-circle moments as flexible checkpoints.' },
     bigp: { goal: 'Give this scene one immediate goal.', condition: 'Use Situation, Desire, Conflict, Change, and Result as scene beats.' },
     smallp: { goal: 'Develop this beat as a mini-story.', condition: 'Use the same five scene beats when useful.' },
     label: { goal: 'Develop this story beat.', condition: 'Keep it focused on its role in the scene.' },
@@ -200,7 +209,7 @@ export const NODE_WIDTH: Record<NodeType, number> = {
   bigp: 244,
   smallp: 244,
   label: 196,
-  guidance: 260,
+  guidance: 320,
 };
 
 export function isPType(t: NodeType): boolean {

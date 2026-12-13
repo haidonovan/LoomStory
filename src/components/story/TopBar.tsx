@@ -5,9 +5,10 @@
 // ---------------------------------------------------------------------------
 
 import { useState } from 'react';
-import { BookOpenText, ChevronLeft, Download, History, Redo2, Sparkles, Undo2 } from 'lucide-react';
+import { BookOpenText, ChevronLeft, Download, History, Image as ImageIcon, Redo2, Sparkles, Undo2 } from 'lucide-react';
 import { useStoryStore } from '@/lib/story/store';
 import { RulesSheet } from './RulesSheet';
+import { BackgroundSettings } from './BackgroundSettings';
 
 function SaveBadge() {
   const status = useStoryStore((s) => s.saveStatus);
@@ -39,6 +40,7 @@ export function TopBar({ onExit }: { onExit: () => void }) {
   const canUndo = useStoryStore((s) => s.historyIndex > 0);
   const canRedo = useStoryStore((s) => s.historyIndex < s.history.length - 1);
   const [rulesOpen, setRulesOpen] = useState(false);
+  const [backgroundOpen, setBackgroundOpen] = useState(false);
 
   const exportFile = () => {
     flushSave();
@@ -111,6 +113,14 @@ export function TopBar({ onExit }: { onExit: () => void }) {
       </button>
       <button
         type="button"
+        onClick={() => setBackgroundOpen(true)}
+        title="Change canvas background"
+        className="flex h-9 w-9 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-slate-200 transition hover:border-white/30 hover:bg-white/10"
+      >
+        <ImageIcon size={14} />
+      </button>
+      <button
+        type="button"
         onClick={() => setRulesOpen(true)}
         title="Open the Rule Book"
         className="flex h-9 items-center gap-1.5 rounded-xl border border-white/10 bg-white/5 px-3 text-[12.5px] font-medium text-slate-200 transition hover:border-white/30 hover:bg-white/10"
@@ -127,6 +137,7 @@ export function TopBar({ onExit }: { onExit: () => void }) {
         <Download size={14} />
       </button>
       <RulesSheet open={rulesOpen} onClose={() => setRulesOpen(false)} />
+      <BackgroundSettings open={backgroundOpen} onClose={() => setBackgroundOpen(false)} />
     </div>
   );
 }

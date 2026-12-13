@@ -495,164 +495,141 @@ function ImageShelf({ node, open }: { node: StoryNode; open: boolean }) {
 
 function GuidanceNodeCard({ node }: { node: StoryNode }) {
   const owner = useStoryStore((s) => (node.parentId ? s.data[node.parentId] ?? null : null));
-  const storyData = useStoryStore((s) => s.data);
   const patchNode = useStoryStore((s) => s.patchNode);
-  const [notes, setNotes] = useState(owner?.guidanceNotes ?? '');
+  const [editing, setEditing] = useState(true);
   const [newItem, setNewItem] = useState('');
-  const [aiLoading, setAiLoading] = useState(false);
-  const [aiError, setAiError] = useState('');
-
-  useEffect(() => {
-    setNotes(owner?.guidanceNotes ?? '');
-  }, [owner?.id, owner?.guidanceNotes]);
+  const [addingCondition, setAddingCondition] = useState(false);
+  const checklist = owner?.checklist ?? [];
+  const conditionItems = (owner?.condition ?? '')
+    .split(/\r?\n|;\s*|(?<=[.!?])\s+(?=[A-Z“])/u)
+    .map((item) => item.replace(/^\s*(?:\d+[.)]|[-*])\s*/, '').trim())
+    .filter(Boolean);
 
   if (!owner) return null;
 
-  const checklist = owner.checklist ?? [];
   const saveChecklist = (items: GuidanceChecklistItem[]) => patchNode(owner.id, { checklist: items });
   const addManualItem = () => {
     const text = newItem.trim();
     if (!text) return;
     saveChecklist([...checklist, { id: genId(), text, checked: false, source: 'manual' }]);
     setNewItem('');
+    setAddingCondition(false);
   };
-  const generateChecklist = async () => {
-    setAiLoading(true);
-    setAiError('');
-    try {
-      const context = [
-        notes,
-        ...Object.values(storyData)
-          .filter((item) => item.parentId === owner.id && item.type !== 'guidance')
-          .map((item) => item.text),
-      ].filter(Boolean).join('\n');
-      const response = await fetch('/api/guidance/checklist', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ node: owner.text, goal: owner.goal, condition: owner.condition, context }),
-      });
-      const result = await response.json();
-      if (!response.ok) throw new Error(result.error || 'AI checklist failed.');
-      const additions = (result.items as string[]).map((text) => ({
-        id: genId(), text, checked: false, source: 'ai' as const,
-      }));
-      const currentChecklist = useStoryStore.getState().data[owner.id]?.checklist ?? [];
-      const existing = new Set(currentChecklist.map((item) => item.text.trim().toLowerCase()));
-      saveChecklist([
-        ...currentChecklist,
-        ...additions.filter((item) => !existing.has(item.text.trim().toLowerCase())),
-      ].slice(0, 40));
-    } catch (error) {
-      setAiError(error instanceof Error ? error.message : 'AI checklist failed.');
-    } finally {
-      setAiLoading(false);
-    }
-  };
-
   return (
-    <div className="relative" style={{ width: NODE_WIDTH.guidance }}>
+    <div
+      className="relative nodrag nopan nowheel pointer-events-auto"
+      style={{ width: NODE_WIDTH.guidance }}
+      onPointerDown={(e) => e.stopPropagation()}
+      onClick={(e) => e.stopPropagation()}
+    >
       <Handle type="target" position={Position.Left} isConnectable={false} style={{ left: -5, top: '50%' }} />
-      <div className="rounded-2xl border border-slate-300 bg-slate-50 p-3.5 text-slate-800 shadow-xl shadow-black/25">
-        <div className="mb-3 flex items-center gap-2 border-b border-slate-200 pb-2">
-          <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-slate-200 text-slate-700">
-            <ClipboardPaste size={13} />
-          </span>
-          <span className="text-[10px] font-bold uppercase tracking-[0.14em] text-slate-600">Goal &amp; condition</span>
-        </div>
-        <label className="flex cursor-pointer items-start gap-2">
-          <input
-            type="checkbox"
-            checked={!!owner.goalChecked}
-            onChange={(e) => patchNode(owner.id, { goalChecked: e.target.checked })}
-            aria-label="Mark goal complete"
-            className="mt-0.5 h-3.5 w-3.5 shrink-0 rounded border-slate-400 accent-violet-600"
-          />
-          <span>
-            <span className="block text-[9px] font-bold uppercase tracking-wider text-slate-500">Goal</span>
-            <span className="mt-0.5 block text-[11px] leading-relaxed text-slate-800">{owner.goal}</span>
-          </span>
-        </label>
-        <div className="mt-3">
-          <p className="text-[9px] font-bold uppercase tracking-wider text-violet-700">Condition</p>
-          <p className="mt-0.5 text-[11px] leading-relaxed text-slate-700">{owner.condition}</p>
-        </div>
-        <div className="mt-3">
-          <label htmlFor={`guidance-notes-${owner.id}`} className="text-[9px] font-bold uppercase tracking-wider text-slate-500">
-            Story context for AI
-          </label>
-          <textarea
-            id={`guidance-notes-${owner.id}`}
-            value={notes}
-            onChange={(e) => setNotes(e.target.value)}
-            onBlur={() => patchNode(owner.id, { guidanceNotes: notes })}
-            placeholder="Add scene details or story text for AI to review…"
-            className="nodrag nopan mt-1.5 min-h-[58px] w-full resize-y rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-[11px] leading-relaxed text-slate-800 outline-none placeholder:text-slate-400 focus:border-violet-400 focus:ring-2 focus:ring-violet-200"
-          />
-        </div>
-        <div className="mt-3 border-t border-slate-200 pt-3">
-          <div className="flex items-center justify-between gap-2">
-            <p className="text-[9px] font-bold uppercase tracking-wider text-slate-600">Checklist</p>
-            <button
-              type="button"
-              onClick={() => void generateChecklist()}
-              disabled={aiLoading}
-              className="nodrag nopan flex items-center gap-1 rounded-lg border border-violet-300 bg-violet-100 px-2 py-1 text-[10px] font-semibold text-violet-800 transition hover:bg-violet-200 disabled:cursor-wait disabled:opacity-60"
-            >
-              <Sparkles size={11} /> {aiLoading ? 'Checking…' : 'Ask AI'}
-            </button>
+      <div className="overflow-hidden rounded-[18px] border border-slate-200 bg-gradient-to-b from-white to-slate-50 p-3 text-slate-900 shadow-[0_18px_48px_rgba(15,23,42,.18)]">
+        <div className={`flex items-center gap-2.5 ${editing ? 'mb-4 border-b border-slate-200 pb-3' : ''}`}>
+          <div className="min-w-0 flex-1">
+            <p className="text-[12px] font-bold text-slate-900">🎯 Goal &amp; 📝 Condition</p>
+            <p className="truncate text-[10px] text-slate-500">{owner.text.split(/\r?\n/, 1)[0]}</p>
           </div>
-          <div className="mt-2 flex gap-1.5">
+          {editing ? (
+            <button type="button" onClick={() => setEditing(false)} title="Close writing tools" aria-label="Close writing tools" className="flex h-8 w-8 items-center justify-center rounded-lg text-slate-500 transition hover:bg-slate-200 hover:text-slate-800"><X size={15} /></button>
+          ) : (
+            <button type="button" onClick={() => setEditing(true)} title="Write notes or edit checklist" aria-label="Open writing and checklist" className="flex h-8 w-8 items-center justify-center rounded-lg bg-violet-600 text-white shadow-sm transition hover:bg-violet-700"><Pencil size={14} /></button>
+          )}
+        </div>
+        {editing && <>
+        <div className="grid gap-3">
+          <section className="rounded-xl border border-amber-200 bg-amber-50/80 p-3">
+            <h4 className="mb-2 text-[10px] font-bold uppercase tracking-[0.12em] text-amber-800">Goal</h4>
+            <label className="flex cursor-pointer items-start gap-2.5 text-[11px] leading-relaxed text-slate-800">
             <input
-              value={newItem}
-              onChange={(e) => setNewItem(e.target.value)}
-              onKeyDown={(e) => {
-                if (e.key === 'Enter') {
-                  e.preventDefault();
-                  addManualItem();
-                }
-              }}
-              placeholder="Add your own checklist item"
-              aria-label="New checklist item"
-              className="nodrag nopan min-w-0 flex-1 rounded-lg border border-slate-300 bg-white px-2 py-1.5 text-[10px] text-slate-800 outline-none placeholder:text-slate-400 focus:border-violet-400"
+              type="checkbox"
+              checked={!!owner.goalChecked}
+              onChange={(e) => patchNode(owner.id, { goalChecked: e.target.checked })}
+              aria-label={`Complete goal: ${owner.goal}`}
+              className="mt-0.5 h-4 w-4 shrink-0 accent-amber-600"
             />
-            <button
-              type="button"
-              onClick={addManualItem}
-              disabled={!newItem.trim()}
-              aria-label="Add checklist item"
-              className="nodrag nopan flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-slate-300 bg-white text-slate-600 transition hover:bg-slate-100 disabled:opacity-40"
-            >
-              <Plus size={13} />
-            </button>
-          </div>
-          {aiError && <p role="alert" className="mt-2 text-[10px] text-rose-700">{aiError}</p>}
-          <div className="mt-2 max-h-40 space-y-1 overflow-y-auto">
-            {checklist.map((item) => (
-              <div key={item.id} className="flex items-start gap-2 rounded-lg border border-slate-200 bg-white px-2 py-1.5">
-                <input
-                  type="checkbox"
-                  checked={item.checked}
-                  onChange={(e) => saveChecklist(checklist.map((current) => current.id === item.id ? { ...current, checked: e.target.checked } : current))}
-                  aria-label={`Mark checklist item complete: ${item.text}`}
-                  className="mt-0.5 h-3.5 w-3.5 shrink-0 accent-violet-600"
-                />
-                <span className={`min-w-0 flex-1 text-[10px] leading-relaxed ${item.checked ? 'text-slate-400 line-through' : 'text-slate-700'}`}>
-                  {item.text}
-                  <span className="ml-1 text-[8px] font-semibold uppercase tracking-wide text-slate-400">{item.source === 'ai' ? 'AI' : 'You'}</span>
-                </span>
+              <span><span className="mr-1 font-semibold">1.</span>{owner.goal}</span>
+            </label>
+          </section>
+          <section className="rounded-xl border border-violet-100 bg-violet-50/70 p-3">
+            <h4 className="mb-2 text-[10px] font-bold uppercase tracking-[0.12em] text-violet-700">Condition</h4>
+            <ol className="space-y-2">
+              {conditionItems.map((item, index) => (
+                <li key={`${index}-${item}`} className="flex items-start gap-2 text-[11px] leading-relaxed text-slate-700">
+                  <span className="w-4 shrink-0 pt-px text-right text-[10px] font-semibold text-violet-700">{index + 1}.</span>
+                  <input
+                    type="checkbox"
+                    checked={owner.conditionChecks?.[index] ?? false}
+                    onChange={(e) => {
+                      const checks = [...(owner.conditionChecks ?? [])];
+                      checks[index] = e.target.checked;
+                      patchNode(owner.id, { conditionChecks: checks });
+                    }}
+                    aria-label={`Complete condition ${index + 1}: ${item}`}
+                    className="mt-0.5 h-3.5 w-3.5 shrink-0 accent-violet-600"
+                  />
+                  <span className={owner.conditionChecks?.[index] ? 'text-slate-400 line-through' : ''}>{item}</span>
+                </li>
+              ))}
+              {checklist.map((item, index) => (
+                <li key={item.id} className="flex items-start gap-2 text-[11px] leading-relaxed text-slate-700">
+                  <span className="w-4 shrink-0 pt-px text-right text-[10px] font-semibold text-violet-700">{conditionItems.length + index + 1}.</span>
+                  <input
+                    type="checkbox"
+                    checked={item.checked}
+                    onChange={(e) => saveChecklist(checklist.map((current) => current.id === item.id ? { ...current, checked: e.target.checked } : current))}
+                    aria-label={`Complete condition ${conditionItems.length + index + 1}: ${item.text}`}
+                    className="mt-0.5 h-3.5 w-3.5 shrink-0 accent-violet-600"
+                  />
+                  <span className={`min-w-0 flex-1 ${item.checked ? 'text-slate-400 line-through' : ''}`}>{item.text}</span>
+                  <button type="button" onClick={() => saveChecklist(checklist.filter((current) => current.id !== item.id))} aria-label={`Remove condition: ${item.text}`} className="nodrag nopan flex h-5 w-5 shrink-0 items-center justify-center rounded text-slate-400 transition hover:bg-rose-50 hover:text-rose-600"><Trash2 size={10} /></button>
+                </li>
+              ))}
+            </ol>
+            <div className="mt-0.5 flex">
+              {addingCondition ? (
+                <div className="flex w-full gap-2">
+                  <input
+                    autoFocus
+                    value={newItem}
+                    onChange={(e) => setNewItem(e.target.value)}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter') {
+                        e.preventDefault();
+                        addManualItem();
+                      } else if (e.key === 'Escape') {
+                        setNewItem('');
+                        setAddingCondition(false);
+                      }
+                    }}
+                    placeholder="Add a condition"
+                    aria-label="Add a condition"
+                    className="nodrag nopan pointer-events-auto select-text h-8 min-w-0 flex-1 rounded-lg border border-slate-300 bg-white px-2.5 text-[10px] text-slate-800 outline-none placeholder:text-slate-400 focus:border-violet-400 focus:ring-2 focus:ring-violet-100"
+                  />
+                  <button
+                    type="button"
+                    onClick={addManualItem}
+                    disabled={!newItem.trim()}
+                    aria-label="Add condition"
+                    className="nodrag nopan flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-slate-800 text-white transition hover:bg-slate-700 disabled:cursor-not-allowed disabled:opacity-40"
+                  >
+                    <Plus size={12} />
+                  </button>
+                </div>
+              ) : (
                 <button
                   type="button"
-                  onClick={() => saveChecklist(checklist.filter((current) => current.id !== item.id))}
-                  aria-label={`Remove checklist item: ${item.text}`}
-                  className="nodrag nopan flex h-5 w-5 shrink-0 items-center justify-center rounded text-slate-400 transition hover:bg-rose-50 hover:text-rose-600"
+                  onClick={() => setAddingCondition(true)}
+                  title="Write a condition"
+                  aria-label="Write a condition"
+                  className="nodrag nopan flex h-6 w-6 items-center justify-center rounded-lg text-slate-500 transition hover:bg-violet-100 hover:text-violet-700"
                 >
-                  <Trash2 size={11} />
+                  <Pencil size={13} />
                 </button>
-              </div>
-            ))}
-            {checklist.length === 0 && <p className="py-1 text-[10px] text-slate-400">Add items yourself or ask AI for suggestions.</p>}
-          </div>
+              )}
+            </div>
+          </section>
         </div>
+        </>}
       </div>
     </div>
   );
@@ -676,7 +653,7 @@ function StoryNodeCardMain({ id, data }: NodeProps<StoryRFNode>) {
   const focusNode = useStoryStore((s) => s.focusNode);
   const select = useStoryStore((s) => s.select);
   const toggleNodeGuidance = useStoryStore((s) => s.toggleNodeGuidance);
-  const guidanceNodeId = useStoryStore((s) => s.guidanceNodeId);
+  const guidanceNodeIds = useStoryStore((s) => s.guidanceNodeIds ?? []);
 
   // Image shelf visibility — per card, session-local (the icon toggles it)
   const [imgOpen, setImgOpen] = useState(false);
@@ -920,13 +897,13 @@ function StoryNodeCardMain({ id, data }: NodeProps<StoryRFNode>) {
             <button
               type="button"
               aria-label={`Show goal and condition for ${node.text.split(/\r?\n/, 1)[0]}`}
-              aria-expanded={guidanceNodeId === node.id}
+              aria-expanded={guidanceNodeIds.includes(node.id)}
               onClick={(e) => {
                 e.stopPropagation();
                 select(node.id);
                 toggleNodeGuidance(node.id);
               }}
-              className={`nodrag nopan flex h-6 w-6 items-center justify-center rounded-full border bg-[#1b1730] text-[13px] font-bold leading-none shadow-lg transition hover:scale-105 ${guidanceNodeId === node.id ? 'border-amber-200 bg-amber-300/20 text-amber-100' : 'border-amber-300/40 text-amber-200 hover:border-amber-200 hover:bg-amber-300/15'}`}
+              className={`nodrag nopan flex h-6 w-6 items-center justify-center rounded-full border bg-[#1b1730] text-[13px] font-bold leading-none shadow-lg transition hover:scale-105 ${guidanceNodeIds.includes(node.id) ? 'border-amber-200 bg-amber-300/20 text-amber-100' : 'border-amber-300/40 text-amber-200 hover:border-amber-200 hover:bg-amber-300/15'}`}
               title="Show node goal and condition"
             >
               !

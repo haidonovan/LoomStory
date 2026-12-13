@@ -105,6 +105,7 @@ function FlowInner() {
       proOptions={{ hideAttribution: true }}
       defaultEdgeOptions={{ type: 'default' }}
       className="story-flow"
+      style={{ background: 'transparent' }}
     >
       <Background
         id="dots"

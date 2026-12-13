@@ -65,6 +65,7 @@ function sanitizeNodes(raw: unknown): StoryNode[] | null {
       goal: typeof n.goal === 'string' ? n.goal : undefined,
       goalChecked: n.goalChecked === true,
       condition: typeof n.condition === 'string' ? n.condition : undefined,
+      conditionChecks: Array.isArray(n.conditionChecks) ? n.conditionChecks.slice(0, 40).map((value) => value === true) : undefined,
       guidanceNotes: typeof n.guidanceNotes === 'string' ? n.guidanceNotes : undefined,
       checklist: Array.isArray(n.checklist)
         ? n.checklist
@@ -99,7 +100,10 @@ export async function POST(request: Request) {
   let doc: unknown;
   const imported = sanitizeNodes(body.data?.nodes);
   if (imported) {
-    doc = body.data?.viewport ? { nodes: imported, viewport: body.data.viewport } : { nodes: imported };
+    doc = {
+      nodes: imported,
+      ...(body.data?.viewport ? { viewport: body.data.viewport } : {}),
+    };
   } else if (body.template === 'sanderson-prototype') {
     doc = { nodes: buildSandersonPrototypeSeed() };
   } else if (body.template === 'blank') {

@@ -35,6 +35,7 @@ import {
   isPType,
   nodeColor,
   type MindmapData,
+  type CanvasBackground,
   type NodeStatus,
   type StoryNode,
 } from './types';
@@ -55,12 +56,13 @@ export type SaveStatus = 'idle' | 'dirty' | 'saving' | 'saved' | 'error';
 interface StoryState {
   mapId: string;
   mapName: string;
+  canvasBackground: CanvasBackground | null;
   data: Record<string, StoryNode>;
   rootId: string | null;
   nodes: StoryRFNode[];
   edges: Edge[];
   selectedId: string | null;
-  guidanceNodeId: string | null;
+  guidanceNodeIds: string[];
   editingId: string | null;
   saveStatus: SaveStatus;
   minimapOpen: boolean;
@@ -83,6 +85,7 @@ interface StoryState {
   setViewport: (vp: Viewport) => void;
   setZoom: (z: number) => void;
   toggleMinimap: () => void;
+  setCanvasBackground: (background: CanvasBackground | null) => void;
 
   select: (id: string | null) => void;
   toggleNodeGuidance: (id: string) => void;
@@ -126,23 +129,26 @@ function fitSoon(duration = 550) {
 
 function dataWithGuidance(
   data: Record<string, StoryNode>,
-  guidanceNodeId: string | null,
+  guidanceNodeIds: string[] = [],
 ): Record<string, StoryNode> {
-  const owner = guidanceNodeId ? data[guidanceNodeId] : null;
-  if (!owner?.prototype) return data;
-  const siblingOrder = Object.values(data)
-    .filter((node) => node.parentId === owner.id)
-    .reduce((max, node) => Math.max(max, node.order), -1);
-  const id = `guidance-${owner.id}`;
-  const noteText = [
-    owner.goal,
-    owner.condition,
-    owner.guidanceNotes,
-    ...(owner.checklist ?? []).map((item) => item.text),
-  ].filter(Boolean).join('\n');
-  return {
-    ...data,
-    [id]: {
+  const storyData = Object.fromEntries(
+    Object.entries(data).filter(([, node]) => node.type !== 'guidance'),
+  );
+  const rendered = { ...storyData };
+  for (const ownerId of guidanceNodeIds) {
+    const owner = storyData[ownerId];
+    if (!owner?.prototype) continue;
+    const siblingOrder = Object.values(storyData)
+      .filter((node) => node.parentId === owner.id)
+      .reduce((max, node) => Math.max(max, node.order), -1);
+    const id = `guidance-${owner.id}`;
+    const noteText = [
+      owner.goal,
+      owner.condition,
+      owner.guidanceNotes,
+      ...(owner.checklist ?? []).map((item) => item.text),
+    ].filter(Boolean).join('\n');
+    rendered[id] = {
       id,
       parentId: owner.id,
       type: 'guidance',
@@ -151,13 +157,15 @@ function dataWithGuidance(
       goal: owner.goal,
       goalChecked: owner.goalChecked,
       condition: owner.condition,
+      conditionChecks: owner.conditionChecks,
       guidanceNotes: owner.guidanceNotes,
       checklist: owner.checklist,
       order: siblingOrder + 1,
       collapsed: false,
       status: 'idea',
-    },
-  };
+    };
+  }
+  return rendered;
 }
 
 function easeOutCubic(t: number) {
@@ -168,9 +176,9 @@ export const useStoryStore = create<StoryState>((set, get) => {
   // ----- layout + render pipeline -------------------------------------------
 
   const pushNodes = () => {
-    const { data, rootId, selectedId, editingId, guidanceNodeId } = get();
+    const { data, rootId, selectedId, editingId, guidanceNodeIds } = get();
     if (!rootId) return;
-    const renderData = dataWithGuidance(data, guidanceNodeId);
+    const renderData = dataWithGuidance(data, guidanceNodeIds);
 
     // children map + visibility walk
     const childrenMap = new Map<string, StoryNode[]>();
@@ -244,8 +252,8 @@ export const useStoryStore = create<StoryState>((set, get) => {
   };
 
   const relayout = (opts: { animate?: boolean; fit?: boolean } = {}) => {
-    const { data, guidanceNodeId } = get();
-    const result = computeLayout(dataWithGuidance(data, guidanceNodeId), heights);
+    const { data, guidanceNodeIds } = get();
+    const result = computeLayout(dataWithGuidance(data, guidanceNodeIds), heights);
     const target = result.positions;
     if (Object.keys(target).length === 0) {
       currentPos = {};
@@ -358,12 +366,13 @@ export const useStoryStore = create<StoryState>((set, get) => {
   return {
     mapId: '',
     mapName: '',
+    canvasBackground: null,
     data: {},
     rootId: null,
     nodes: [],
     edges: [],
     selectedId: null,
-    guidanceNodeId: null,
+    guidanceNodeIds: [],
     editingId: null,
     saveStatus: 'idle',
     minimapOpen: true,
@@ -384,10 +393,11 @@ export const useStoryStore = create<StoryState>((set, get) => {
       set({
         mapId: map.id,
         mapName: map.name,
+        canvasBackground: null,
         data,
         rootId: root?.id ?? null,
         selectedId: null,
-        guidanceNodeId: null,
+        guidanceNodeIds: [],
         editingId: null,
         saveStatus: 'idle',
         nodes: [],
@@ -423,12 +433,13 @@ export const useStoryStore = create<StoryState>((set, get) => {
       set({
         mapId: '',
         mapName: '',
+        canvasBackground: null,
         data: {},
         rootId: null,
         nodes: [],
         edges: [],
         selectedId: null,
-        guidanceNodeId: null,
+        guidanceNodeIds: [],
         editingId: null,
         saveStatus: 'idle',
         zoom: 1,
@@ -505,6 +516,10 @@ export const useStoryStore = create<StoryState>((set, get) => {
 
     toggleMinimap: () => set((s) => ({ minimapOpen: !s.minimapOpen })),
 
+    setCanvasBackground: (canvasBackground) => {
+      set({ canvasBackground });
+    },
+
     select: (id) => {
       if (get().selectedId === id) return;
       set({ selectedId: id });
@@ -513,17 +528,15 @@ export const useStoryStore = create<StoryState>((set, get) => {
 
     toggleNodeGuidance: (id) => {
       const state = get();
-      if (state.guidanceNodeId === id) {
-        set({ guidanceNodeId: null });
-      } else {
-        const owner = state.data[id];
-        const data = owner?.collapsed
-          ? { ...state.data, [id]: { ...owner, collapsed: false } }
-          : state.data;
-        set({ guidanceNodeId: id, data });
-        if (data !== state.data) scheduleSave();
-      }
-      relayout({ animate: true });
+      const guidanceNodeIds = state.guidanceNodeIds ?? [];
+      const isOpen = guidanceNodeIds.includes(id);
+      const owner = state.data[id];
+      const data = !isOpen && owner?.collapsed
+        ? { ...state.data, [id]: { ...owner, collapsed: false } }
+        : state.data;
+      set({ guidanceNodeIds: isOpen ? guidanceNodeIds.filter((nodeId) => nodeId !== id) : [...guidanceNodeIds, id], data });
+      if (data !== state.data) scheduleSave();
+      relayout({ animate: false });
     },
 
     startEdit: (id) => {
@@ -733,6 +746,7 @@ export const useStoryStore = create<StoryState>((set, get) => {
             goal: n.goal,
             goalChecked: n.goalChecked ?? false,
             condition: n.condition,
+            conditionChecks: n.conditionChecks,
             guidanceNotes: n.guidanceNotes,
             checklist: n.checklist,
             collapsed: !!n.collapsed,

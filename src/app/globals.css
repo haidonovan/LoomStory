@@ -126,7 +126,8 @@
 --------------------------------------------------------------------------- */
 
 .story-flow {
-  background: transparent;
+  background: transparent !important;
+  background-color: transparent !important;
 }
 
 /* hide the connection handles (edges still use them for routing) */

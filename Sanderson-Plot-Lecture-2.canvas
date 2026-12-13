@@ -1,0 +1,445 @@
+﻿{
+    "nodes":  [
+                  {
+                      "id":  "plot2-title-001",
+                      "type":  "text",
+                      "text":  "BRANDON SANDERSON â€” PLOT (LECTURE 2)\n\nWorking canvas for mapping Promise â†’ Progress â†’ Payoff onto StoryLoom. Follow the links; each node gives one practical writing check.",
+                      "x":  600,
+                      "y":  -300,
+                      "width":  620,
+                      "height":  120,
+                      "color":  "5"
+                  },
+                  {
+                      "id":  "plot2-cycle-001",
+                      "type":  "text",
+                      "text":  "PLOT ENGINE\n\nPromise â†’ Progress â†’ Payoff\n\nPlot connects what a character wants, what blocks them, and how the situation changes.",
+                      "x":  650,
+                      "y":  -100,
+                      "width":  520,
+                      "height":  130,
+                      "color":  "4"
+                  },
+                  {
+                      "id":  "plot2-promise-001",
+                      "type":  "text",
+                      "text":  "1 Â· PROMISE\n\nSet up what kind of experience and central story question the reader should expect.",
+                      "x":  0,
+                      "y":  120,
+                      "width":  320,
+                      "height":  120,
+                      "color":  "5"
+                  },
+                  {
+                      "id":  "plot2-tone-001",
+                      "type":  "text",
+                      "text":  "Tone \u0026 experience\n\nSignal the storyâ€™s emotional feel and scale early.",
+                      "x":  -140,
+                      "y":  300,
+                      "width":  260,
+                      "height":  90
+                  },
+                  {
+                      "id":  "plot2-direction-001",
+                      "type":  "text",
+                      "text":  "Core direction\n\nGive the reader a reason to wonder where the story is going.",
+                      "x":  140,
+                      "y":  300,
+                      "width":  260,
+                      "height":  90
+                  },
+                  {
+                      "id":  "plot2-character-promise-001",
+                      "type":  "text",
+                      "text":  "Character \u0026 conflict\n\nShow who wants what, why it matters, and what makes it difficult.",
+                      "x":  0,
+                      "y":  430,
+                      "width":  320,
+                      "height":  105
+                  },
+                  {
+                      "id":  "plot2-genre-001",
+                      "type":  "text",
+                      "text":  "Genre expectations\n\nUse familiar conventions as a promise; meet or purposefully reshape them.",
+                      "x":  0,
+                      "y":  575,
+                      "width":  320,
+                      "height":  100
+                  },
+                  {
+                      "id":  "plot2-progress-001",
+                      "type":  "text",
+                      "text":  "2 Â· PROGRESS\n\nMake each section change the plot, the readerâ€™s understanding, or the conflict.",
+                      "x":  650,
+                      "y":  120,
+                      "width":  360,
+                      "height":  120,
+                      "color":  "4"
+                  },
+                  {
+                      "id":  "plot2-info-001",
+                      "type":  "text",
+                      "text":  "Information\n\nReveal clues, answers, or new questions; let discoveries alter what the reader believes.",
+                      "x":  480,
+                      "y":  300,
+                      "width":  280,
+                      "height":  110
+                  },
+                  {
+                      "id":  "plot2-relationship-001",
+                      "type":  "text",
+                      "text":  "Relationships\n\nChange trust, tension, loyalty, or distance between characters.",
+                      "x":  790,
+                      "y":  300,
+                      "width":  280,
+                      "height":  110
+                  },
+                  {
+                      "id":  "plot2-internal-001",
+                      "type":  "text",
+                      "text":  "Inner change\n\nShow a shift in belief, resolve, fear, or understanding.",
+                      "x":  650,
+                      "y":  445,
+                      "width":  280,
+                      "height":  95
+                  },
+                  {
+                      "id":  "plot2-opener-001",
+                      "type":  "text",
+                      "text":  "Chapter opening\n\nUse the opening to signal what this chapter is about and hint at its direction or tone.",
+                      "x":  360,
+                      "y":  590,
+                      "width":  300,
+                      "height":  110
+                  },
+                  {
+                      "id":  "plot2-chapter-cycle-001",
+                      "type":  "text",
+                      "text":  "Chapter movement\n\nGive the chapter a local problem; let an attempt create a result, complication, or new understanding.",
+                      "x":  680,
+                      "y":  590,
+                      "width":  300,
+                      "height":  110
+                  },
+                  {
+                      "id":  "plot2-close-001",
+                      "type":  "text",
+                      "text":  "Chapter ending\n\nResolve something or make the next consequence matter; vary pace and leave room to reflect when useful.",
+                      "x":  1000,
+                      "y":  590,
+                      "width":  320,
+                      "height":  110
+                  },
+                  {
+                      "id":  "plot2-payoff-001",
+                      "type":  "text",
+                      "text":  "3 Â· PAYOFF\n\nAnswer the storyâ€™s promises in a way that feels surprising enough to engage and earned enough to satisfy.",
+                      "x":  1300,
+                      "y":  120,
+                      "width":  390,
+                      "height":  120,
+                      "color":  "3"
+                  },
+                  {
+                      "id":  "plot2-climax-001",
+                      "type":  "text",
+                      "text":  "Climax \u0026 resolution\n\nResolve the central question through consequential action; show what the answer costs and changes.",
+                      "x":  1220,
+                      "y":  300,
+                      "width":  330,
+                      "height":  110
+                  },
+                  {
+                      "id":  "plot2-twist-001",
+                      "type":  "text",
+                      "text":  "Twists are optional\n\nIf you redirect expectations, build it gradually with clues, obstacles, and plausible alternatives.",
+                      "x":  1580,
+                      "y":  300,
+                      "width":  330,
+                      "height":  110
+                  },
+                  {
+                      "id":  "plot2-payoff-check-001",
+                      "type":  "text",
+                      "text":  "Payoff check\n\nDoes the ending fulfill the storyâ€™s core promise and feel earned by the progress before it? A twist is not required.",
+                      "x":  1390,
+                      "y":  450,
+                      "width":  360,
+                      "height":  105
+                  },
+                  {
+                      "id":  "plot2-hierarchy-001",
+                      "type":  "text",
+                      "text":  "STORYLOOM CROSSWALK\n\nUse levels to translate Sandersonâ€™s terms: his Big P is book-scale; his little p is chapter-scale.",
+                      "x":  2050,
+                      "y":  -100,
+                      "width":  400,
+                      "height":  110,
+                      "color":  "6"
+                  },
+                  {
+                      "id":  "plot2-arc-001",
+                      "type":  "text",
+                      "text":  "Arc Â· book-scale plot\n\nState the central promise and dramatic question; aim toward its major payoff.",
+                      "x":  2030,
+                      "y":  80,
+                      "width":  300,
+                      "height":  110,
+                      "color":  "5"
+                  },
+                  {
+                      "id":  "plot2-act-001",
+                      "type":  "text",
+                      "text":  "Act Â· progress milestone\n\nMark a meaningful change in pressure or direction, not a required beat quota.",
+                      "x":  2030,
+                      "y":  245,
+                      "width":  300,
+                      "height":  100,
+                      "color":  "4"
+                  },
+                  {
+                      "id":  "plot2-chapter-001",
+                      "type":  "text",
+                      "text":  "Chapter Â· Sandersonâ€™s little p\n\nTrack one local problem and its contribution to the Arcâ€™s larger question.",
+                      "x":  2030,
+                      "y":  395,
+                      "width":  300,
+                      "height":  110,
+                      "color":  "4"
+                  },
+                  {
+                      "id":  "plot2-bigp-001",
+                      "type":  "text",
+                      "text":  "StoryLoom Big P Â· scene\n\nA finer unit than Sandersonâ€™s book-scale Big P: make this scene change something that matters.",
+                      "x":  2030,
+                      "y":  560,
+                      "width":  300,
+                      "height":  110,
+                      "color":  "2"
+                  },
+                  {
+                      "id":  "plot2-smallp-001",
+                      "type":  "text",
+                      "text":  "StoryLoom Small P Â· beat\n\nA local action, reaction, or turn that helps the scene progress.",
+                      "x":  2030,
+                      "y":  725,
+                      "width":  300,
+                      "height":  100,
+                      "color":  "2"
+                  },
+                  {
+                      "id":  "plot2-terms-001",
+                      "type":  "text",
+                      "text":  "TERM COLLISION\n\nSandersonâ€™s Big P = whole-book plot. StoryLoomâ€™s Big P = scene. Map by scale; do not treat these labels as identical.",
+                      "x":  2430,
+                      "y":  80,
+                      "width":  320,
+                      "height":  130,
+                      "color":  "1"
+                  },
+                  {
+                      "id":  "plot2-conflict-001",
+                      "type":  "text",
+                      "text":  "THE CONNECTOR Â· CONFLICT\n\nPlot = what happens. Character = who wants or changes. Setting = the conditions. Conflict makes those forces push against each other.",
+                      "x":  1300,
+                      "y":  -100,
+                      "width":  500,
+                      "height":  145,
+                      "color":  "6"
+                  },
+                  {
+                      "id":  "plot2-flex-001",
+                      "type":  "text",
+                      "text":  "USE AS A TOOL\n\nThese are ways to diagnose and shape a story, not mandatory boxes. Break a pattern when doing so strengthens the story.",
+                      "x":  1300,
+                      "y":  625,
+                      "width":  390,
+                      "height":  110,
+                      "color":  "6"
+                  }
+              ],
+    "edges":  [
+                  {
+                      "id":  "plot2-e01",
+                      "fromNode":  "plot2-cycle-001",
+                      "toNode":  "plot2-promise-001",
+                      "label":  "sets up",
+                      "fromSide":  "left",
+                      "toSide":  "right"
+                  },
+                  {
+                      "id":  "plot2-e02",
+                      "fromNode":  "plot2-cycle-001",
+                      "toNode":  "plot2-progress-001",
+                      "label":  "develops",
+                      "fromSide":  "bottom",
+                      "toSide":  "top"
+                  },
+                  {
+                      "id":  "plot2-e03",
+                      "fromNode":  "plot2-cycle-001",
+                      "toNode":  "plot2-payoff-001",
+                      "label":  "fulfills",
+                      "fromSide":  "right",
+                      "toSide":  "left"
+                  },
+                  {
+                      "id":  "plot2-e04",
+                      "fromNode":  "plot2-promise-001",
+                      "toNode":  "plot2-tone-001",
+                      "fromSide":  "left",
+                      "toSide":  "right"
+                  },
+                  {
+                      "id":  "plot2-e05",
+                      "fromNode":  "plot2-promise-001",
+                      "toNode":  "plot2-direction-001",
+                      "fromSide":  "bottom",
+                      "toSide":  "top"
+                  },
+                  {
+                      "id":  "plot2-e06",
+                      "fromNode":  "plot2-promise-001",
+                      "toNode":  "plot2-character-promise-001",
+                      "fromSide":  "bottom",
+                      "toSide":  "top"
+                  },
+                  {
+                      "id":  "plot2-e07",
+                      "fromNode":  "plot2-promise-001",
+                      "toNode":  "plot2-genre-001",
+                      "fromSide":  "bottom",
+                      "toSide":  "top"
+                  },
+                  {
+                      "id":  "plot2-e08",
+                      "fromNode":  "plot2-progress-001",
+                      "toNode":  "plot2-info-001",
+                      "fromSide":  "left",
+                      "toSide":  "right"
+                  },
+                  {
+                      "id":  "plot2-e09",
+                      "fromNode":  "plot2-progress-001",
+                      "toNode":  "plot2-relationship-001",
+                      "fromSide":  "bottom",
+                      "toSide":  "top"
+                  },
+                  {
+                      "id":  "plot2-e10",
+                      "fromNode":  "plot2-progress-001",
+                      "toNode":  "plot2-internal-001",
+                      "fromSide":  "bottom",
+                      "toSide":  "top"
+                  },
+                  {
+                      "id":  "plot2-e11",
+                      "fromNode":  "plot2-progress-001",
+                      "toNode":  "plot2-opener-001",
+                      "fromSide":  "bottom",
+                      "toSide":  "top"
+                  },
+                  {
+                      "id":  "plot2-e12",
+                      "fromNode":  "plot2-opener-001",
+                      "toNode":  "plot2-chapter-cycle-001",
+                      "fromSide":  "right",
+                      "toSide":  "left"
+                  },
+                  {
+                      "id":  "plot2-e13",
+                      "fromNode":  "plot2-chapter-cycle-001",
+                      "toNode":  "plot2-close-001",
+                      "fromSide":  "right",
+                      "toSide":  "left"
+                  },
+                  {
+                      "id":  "plot2-e14",
+                      "fromNode":  "plot2-payoff-001",
+                      "toNode":  "plot2-climax-001",
+                      "fromSide":  "bottom",
+                      "toSide":  "top"
+                  },
+                  {
+                      "id":  "plot2-e15",
+                      "fromNode":  "plot2-payoff-001",
+                      "toNode":  "plot2-twist-001",
+                      "label":  "optionally reshape",
+                      "fromSide":  "right",
+                      "toSide":  "left"
+                  },
+                  {
+                      "id":  "plot2-e16",
+                      "fromNode":  "plot2-climax-001",
+                      "toNode":  "plot2-payoff-check-001",
+                      "fromSide":  "right",
+                      "toSide":  "left"
+                  },
+                  {
+                      "id":  "plot2-e17",
+                      "fromNode":  "plot2-twist-001",
+                      "toNode":  "plot2-payoff-check-001",
+                      "fromSide":  "left",
+                      "toSide":  "right"
+                  },
+                  {
+                      "id":  "plot2-e18",
+                      "fromNode":  "plot2-hierarchy-001",
+                      "toNode":  "plot2-arc-001",
+                      "fromSide":  "bottom",
+                      "toSide":  "top"
+                  },
+                  {
+                      "id":  "plot2-e19",
+                      "fromNode":  "plot2-arc-001",
+                      "toNode":  "plot2-act-001",
+                      "label":  "progresses through",
+                      "fromSide":  "bottom",
+                      "toSide":  "top"
+                  },
+                  {
+                      "id":  "plot2-e20",
+                      "fromNode":  "plot2-act-001",
+                      "toNode":  "plot2-chapter-001",
+                      "fromSide":  "bottom",
+                      "toSide":  "top"
+                  },
+                  {
+                      "id":  "plot2-e21",
+                      "fromNode":  "plot2-chapter-001",
+                      "toNode":  "plot2-bigp-001",
+                      "fromSide":  "bottom",
+                      "toSide":  "top"
+                  },
+                  {
+                      "id":  "plot2-e22",
+                      "fromNode":  "plot2-bigp-001",
+                      "toNode":  "plot2-smallp-001",
+                      "fromSide":  "bottom",
+                      "toSide":  "top"
+                  },
+                  {
+                      "id":  "plot2-e23",
+                      "fromNode":  "plot2-hierarchy-001",
+                      "toNode":  "plot2-terms-001",
+                      "label":  "mind the scale",
+                      "fromSide":  "right",
+                      "toSide":  "left"
+                  },
+                  {
+                      "id":  "plot2-e24",
+                      "fromNode":  "plot2-conflict-001",
+                      "toNode":  "plot2-cycle-001",
+                      "fromSide":  "left",
+                      "toSide":  "right"
+                  },
+                  {
+                      "id":  "plot2-e25",
+                      "fromNode":  "plot2-flex-001",
+                      "toNode":  "plot2-payoff-check-001",
+                      "label":  "review with judgment",
+                      "fromSide":  "top",
+                      "toSide":  "bottom"
+                  }
+              ]
+}

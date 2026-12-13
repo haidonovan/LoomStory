@@ -39,7 +39,8 @@
 		{"id":"39689406816fbaea","type":"text","text":"Conflict","x":2600,"y":-2458,"width":250,"height":60,"color":"6"},
 		{"id":"ff70b0862e660fe4","type":"text","text":"Change","x":2600,"y":-2346,"width":250,"height":60,"color":"6"},
 		{"id":"4a8e3945892a9561","type":"text","text":"Result","x":2600,"y":-2234,"width":250,"height":60,"color":"6"},
-		{"id":"d0375c7a90a365d7","type":"text","text":"Small P 1: \n**AI Check List all Big P & Small P Component:**\n**Lantern scope**\n1. [ ] Remove a distracting detail if the story does not need it.\n2. [ ] If the detail must stay, acknowledge it in the story once.\n3. [ ] Return attention to the main conflict after acknowledging it.","x":2160,"y":-2590,"width":320,"height":306,"color":"6"}
+		{"id":"d0375c7a90a365d7","type":"text","text":"Small P 1: \n**AI Check List all Big P & Small P Component:**\n**Lantern scope**\n1. [ ] Remove a distracting detail if the story does not need it.\n2. [ ] If the detail must stay, acknowledge it in the story once.\n3. [ ] Return attention to the main conflict after acknowledging it.","x":2160,"y":-2590,"width":320,"height":306,"color":"6"},
+		{"id":"273f9a118f8f17ef","x":2075,"y":-1708,"width":405,"height":368,"color":"#ffffff","type":"text","text":"# 🎯Goal & 📝 Condition\n#### Goal\n1. alsdkfjalsdkjflsdkjflsd\n#### Condition\n1. [ ] sldkfjsldkfjlds\n2. [ ] sdfsdfd\n3. [ ] df\n4. [ ] ddf"}
 	],
 	"edges":[
 		{"id":"0000000000000005","fromNode":"0000000000000001","fromSide":"right","toNode":"0000000000000002","toSide":"left","color":"#e879f9"},
