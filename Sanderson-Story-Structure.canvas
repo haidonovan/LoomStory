@@ -1,5 +1,6 @@
 {
 	"nodes":[
+		{"id":"607176162f004c21","type":"group","x":-4080,"y":1200,"width":2040,"height":2080,"color":"#ffffff","label":"Myseries"},
 		{"id":"000000000000000a","type":"text","text":"Show the protagonist's normal life.","x":100,"y":-1700,"width":520,"height":125,"color":"#ffffff"},
 		{"id":"000000000000000c","type":"text","text":"Disrupt that life with the inciting incident.","x":100,"y":-1500,"width":520,"height":125,"color":"#ffffff"},
 		{"id":"000000000000000e","type":"text","text":"Make the Major Dramatic Question clear before Act 1 ends.","x":100,"y":-1300,"width":520,"height":125,"color":"#ffffff"},
@@ -40,7 +41,22 @@
 		{"id":"ff70b0862e660fe4","type":"text","text":"Change","x":2600,"y":-2346,"width":250,"height":60,"color":"6"},
 		{"id":"4a8e3945892a9561","type":"text","text":"Result","x":2600,"y":-2234,"width":250,"height":60,"color":"6"},
 		{"id":"d0375c7a90a365d7","type":"text","text":"Small P 1: \n**AI Check List all Big P & Small P Component:**\n**Lantern scope**\n1. [ ] Remove a distracting detail if the story does not need it.\n2. [ ] If the detail must stay, acknowledge it in the story once.\n3. [ ] Return attention to the main conflict after acknowledging it.","x":2160,"y":-2590,"width":320,"height":306,"color":"6"},
-		{"id":"273f9a118f8f17ef","x":2075,"y":-1708,"width":405,"height":368,"color":"#ffffff","type":"text","text":"# ðŸŽ¯Goal & ðŸ“ Condition\n#### Goal\n1. alsdkfjalsdkjflsdkjflsd\n#### Condition\n1. [ ] sldkfjsldkfjlds\n2. [ ] sdfsdfd\n3. [ ] df\n4. [ ] ddf"}
+		{"id":"273f9a118f8f17ef","type":"text","text":"# ðŸŽ¯Goal & ðŸ“ Condition\n#### Goal\n1. alsdkfjalsdkjflsdkjflsd\n#### Condition\n1. [ ] sldkfjsldkfjlds\n2. [ ] sdfsdfd\n3. [ ] df\n4. [ ] ddf","x":2075,"y":-1708,"width":405,"height":368,"color":"#ffffff"},
+		{"id":"bc9a17d2ac766704","type":"text","text":"# 1.3 Character and Conflict Promises","x":-3120,"y":1540,"width":250,"height":100,"color":"3"},
+		{"id":"1ff12bdfcdfe3ae8","type":"text","text":"# 3.1.1 Understanding Twists: A Careful Narrative Promise","x":-2545,"y":2476,"width":360,"height":297,"color":"3"},
+		{"id":"7852bcad23fe258e","type":"text","text":"# 3.1.2","x":-2490,"y":3000,"width":250,"height":80,"color":"3"},
+		{"id":"a426c4a354162aa5","type":"text","text":"# 3.1.3","x":-2490,"y":3105,"width":250,"height":80,"color":"3"},
+		{"id":"54ff7c6a3322f24a","type":"text","text":"# 1.4. Structural Promises","x":-3120,"y":1700,"width":250,"height":100,"color":"3"},
+		{"id":"491b44dee168f08c","type":"text","text":"# 2.1 Different Types of Progress","x":-3120,"y":1865,"width":360,"height":105,"color":"3"},
+		{"id":"c799c3a271fab4ec","type":"text","text":"# 2.2 Understanding Signposting","x":-3120,"y":2022,"width":360,"height":105,"color":"3"},
+		{"id":"89c4bbfb7ebc7833","type":"text","text":"# 3.1. The Anatomy of a Great Payoff\nAI Check Reasoning with this payoff:\n1. Sanderson describes the perfect payoff as a balance between expectation and surprise.\n2. It's not about delivering exactly what readers predict,\n3. but about giving them something that feels both unexpected and inevitable.","x":-3120,"y":2290,"width":360,"height":334,"color":"3"},
+		{"id":"c532c061cd569147","type":"text","text":"My Series\n\nAI checklist (optional):","x":-4040,"y":1851,"width":320,"height":340,"color":"#ffffff"},
+		{"id":"72a33f08fc78215a","type":"text","text":"# 3. Payoff: The Satisfying Conclusion\nAI Check Reasoning with this payoff:\nA payoff is more than just an ending—it's \"a surprising but fulfilling answer to your promise.\" Sanderson brilliantly breaks down the art of creating a memorable narrative resolution that leaves readers both satisfied and amazed.","x":-3600,"y":2254,"width":250,"height":407,"color":"3"},
+		{"id":"f0f13312d0851b80","type":"text","text":"# 1.1 Tone Promises","x":-3120,"y":1240,"width":250,"height":100,"color":"3"},
+		{"id":"a05b171f5665ec9c","type":"text","text":"# 1.2 Story Promises","x":-3120,"y":1390,"width":250,"height":100,"color":"3"},
+		{"id":"b50cb3488c72dc67","type":"text","text":"# 1. Promise Setting the Stage","x":-3600,"y":1488,"width":250,"height":100,"color":"3"},
+		{"id":"932175ad51c0235d","type":"text","text":"# 2. Progress","x":-3600,"y":1969,"width":250,"height":105,"color":"3"},
+		{"id":"d2e32ea7a866f73b","type":"text","text":"- [2. The Plot Framework: Promise, Progress, and Payoff](https://www.brandonsanderson.com/blogs/blog/brandon-sandersons-2025-guide-to-plot-lecture-2#the-plot-framework-promise-progress-and-payoff)\n    - [2.1 Promises: Setting the Stage](https://www.brandonsanderson.com/blogs/blog/brandon-sandersons-2025-guide-to-plot-lecture-2#promises-setting-the-stage)\n        - [2.1.1 Tone Promises](https://www.brandonsanderson.com/blogs/blog/brandon-sandersons-2025-guide-to-plot-lecture-2#tone-promises)\n        - [2.1.2 Story Promises](https://www.brandonsanderson.com/blogs/blog/brandon-sandersons-2025-guide-to-plot-lecture-2#story-promises)\n        - [2.1.3 Character and Conflict Promises](https://www.brandonsanderson.com/blogs/blog/brandon-sandersons-2025-guide-to-plot-lecture-2#character-and-conflict-promises)\n        - [2.1.4 Structural Promises](https://www.brandonsanderson.com/blogs/blog/brandon-sandersons-2025-guide-to-plot-lecture-2#structural-promises)\n    - [2.2 Progress: Controlling the Narrative](https://www.brandonsanderson.com/blogs/blog/brandon-sandersons-2025-guide-to-plot-lecture-2#progress-controlling-the-narrative)\n        - [2.2.1 Different Types of Progress](https://www.brandonsanderson.com/blogs/blog/brandon-sandersons-2025-guide-to-plot-lecture-2#different-types-of-progress)\n        - [2.2.2 Understanding Signposting](https://www.brandonsanderson.com/blogs/blog/brandon-sandersons-2025-guide-to-plot-lecture-2#understanding-signposting)\n    - [2.3 Payoff: The Satisfying Conclusion](https://www.brandonsanderson.com/blogs/blog/brandon-sandersons-2025-guide-to-plot-lecture-2#payoff-the-satisfying-conclusion)\n        - [2.3.1 The Anatomy of a Great Payoff](https://www.brandonsanderson.com/blogs/blog/brandon-sandersons-2025-guide-to-plot-lecture-2#the-anatomy-of-a-great-payoff)\n        - [2.3.2 Understanding Twists: A Careful Narrative Promise](https://www.brandonsanderson.com/blogs/blog/brandon-sandersons-2025-guide-to-plot-lecture-2#understanding-twists-a-careful-narrative-promise)\n        - [2.3.3 Comparing Effective Payoffs: Pride and Prejudice vs. Lord of the Rings](https://www.brandonsanderson.com/blogs/blog/brandon-sandersons-2025-guide-to-plot-lecture-2#comparing-effective-payoffs-pride-and-prejudice-vs-lord-of-the-rings)\n        - [2.3.4 Creating Narrative Tension: The Gandalf Promise](https://www.brandonsanderson.com/blogs/blog/brandon-sandersons-2025-guide-to-plot-lecture-2#creating-narrative-tension-the-gandalf-promise)\n        - [2.3.5 Strategies for Effective Payoffs](https://www.brandonsanderson.com/blogs/blog/brandon-sandersons-2025-guide-to-plot-lecture-2#strategies-for-effective-payoffs)","x":-4640,"y":1800,"width":389,"height":682}
 	],
 	"edges":[
 		{"id":"0000000000000005","fromNode":"0000000000000001","fromSide":"right","toNode":"0000000000000002","toSide":"left","color":"#e879f9"},
@@ -81,6 +97,17 @@
 		{"id":"2b655d58915f12f3","fromNode":"d0375c7a90a365d7","fromSide":"right","toNode":"39689406816fbaea","toSide":"left","color":"3"},
 		{"id":"a562da384a1fa6d1","fromNode":"d0375c7a90a365d7","fromSide":"right","toNode":"ff70b0862e660fe4","toSide":"left","color":"4"},
 		{"id":"90e0db1e9f621019","fromNode":"d0375c7a90a365d7","fromSide":"right","toNode":"4a8e3945892a9561","toSide":"left","color":"6"},
-		{"id":"33f15d10d169ab7f","fromNode":"000000000000000a","fromSide":"right","toNode":"a60d2588224c6dde","toSide":"left","color":"5"}
+		{"id":"33f15d10d169ab7f","fromNode":"000000000000000a","fromSide":"right","toNode":"a60d2588224c6dde","toSide":"left","color":"5"},
+		{"id":"7cbbc195c9f20428","fromNode":"b50cb3488c72dc67","fromSide":"right","toNode":"f0f13312d0851b80","toSide":"left"},
+		{"id":"73dab8e5ec7b26ed","fromNode":"b50cb3488c72dc67","fromSide":"right","toNode":"a05b171f5665ec9c","toSide":"left"},
+		{"id":"9ade755cb31f6e3c","fromNode":"b50cb3488c72dc67","fromSide":"right","toNode":"bc9a17d2ac766704","toSide":"left"},
+		{"id":"9d117cea83da33ec","fromNode":"b50cb3488c72dc67","fromSide":"right","toNode":"54ff7c6a3322f24a","toSide":"left"},
+		{"id":"d70d724fc40c432d","fromNode":"c532c061cd569147","fromSide":"right","toNode":"b50cb3488c72dc67","toSide":"left"},
+		{"id":"1058eb6364ec3838","fromNode":"c532c061cd569147","fromSide":"right","toNode":"932175ad51c0235d","toSide":"left"},
+		{"id":"6e90ed7c54338b0d","fromNode":"c532c061cd569147","fromSide":"right","toNode":"72a33f08fc78215a","toSide":"left"},
+		{"id":"318ac0a571dbb504","fromNode":"932175ad51c0235d","fromSide":"right","toNode":"491b44dee168f08c","toSide":"left"},
+		{"id":"99726b3993940021","fromNode":"932175ad51c0235d","fromSide":"right","toNode":"c799c3a271fab4ec","toSide":"left"},
+		{"id":"b21309410f6dbcb0","fromNode":"89c4bbfb7ebc7833","fromSide":"right","toNode":"1ff12bdfcdfe3ae8","toSide":"left"},
+		{"id":"c6aad58e8f40f07f","fromNode":"72a33f08fc78215a","fromSide":"right","toNode":"89c4bbfb7ebc7833","toSide":"left"}
 	]
 }
