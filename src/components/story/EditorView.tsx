@@ -4,14 +4,14 @@
 // EditorView — loads a map, wires the store, hosts canvas + panels.
 // ---------------------------------------------------------------------------
 
-import { useEffect, useState } from 'react';
-import { BookOpenText, X } from 'lucide-react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
+import { Check, ChevronUp, FolderOpen } from 'lucide-react';
 import { useStoryStore } from '@/lib/story/store';
 import { Canvas } from './Canvas';
 import { TopBar } from './TopBar';
 import { Inspector } from './Inspector';
 import { HistoryPanel } from './HistoryPanel';
-import { RulesSheet } from './RulesSheet';
 import { CanvasBackgroundLayer } from './CanvasBackgroundLayer';
 
 function AuroraBackdrop() {
@@ -33,52 +33,169 @@ function AuroraBackdrop() {
   );
 }
 
-function HintPill() {
+// ---------------------------------------------------------------------------
+// MapSwitcher — bottom-left popover listing every map alphabetically (A→Z).
+// One click jumps straight to another map without a trip to the library.
+// ---------------------------------------------------------------------------
+
+interface MapSummary {
+  id: string;
+  name: string;
+  nodeCount: number;
+}
+
+function MapSwitcher() {
+  const mapId = useStoryStore((s) => s.mapId);
+  const mapName = useStoryStore((s) => s.mapName);
   const [open, setOpen] = useState(false);
-  const [rulesOpen, setRulesOpen] = useState(false);
-  useEffect(() => {
-    const t = setTimeout(() => {
-      try {
-        if (localStorage.getItem('sl-hint-dismissed') !== '1') setOpen(true);
-      } catch {
-        /* noop */
-      }
-    }, 400);
-    return () => clearTimeout(t);
+  const [maps, setMaps] = useState<MapSummary[] | null>(null);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState('');
+  const [dir, setDir] = useState<'asc' | 'desc'>('asc');
+
+  const load = useCallback(() => {
+    setLoading(true);
+    setError('');
+    fetch('/api/mindmaps')
+      .then((r) => (r.ok ? r.json() : Promise.reject(new Error('Could not load your maps.'))))
+      .then((j: { maps?: MapSummary[] }) => setMaps(j.maps ?? []))
+      .catch((e: Error) => setError(e.message || 'Could not load your maps.'))
+      .finally(() => setLoading(false));
   }, []);
-  if (!open) return null;
+
+  // refresh the list each time the popover opens
+  useEffect(() => {
+    if (open) load();
+  }, [open, load]);
+
+  // Escape closes the popover
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setOpen(false);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [open]);
+
+  const sorted = useMemo(() => {
+    const list = [...(maps ?? [])];
+    list.sort((a, b) => {
+      const cmp = (a.name || '').localeCompare(b.name || '', undefined, { sensitivity: 'base' });
+      return dir === 'asc' ? cmp : -cmp;
+    });
+    return list;
+  }, [maps, dir]);
+
+  const switchTo = (id: string) => {
+    setOpen(false);
+    if (id === mapId) return;
+    // save the current canvas, then let the hash router load the other map
+    useStoryStore.getState().flushSave();
+    window.location.hash = `#/map/${id}`;
+  };
+
   return (
-    <div className="absolute bottom-5 left-1/2 z-30 -translate-x-1/2">
-      <div className="flex items-center gap-2 rounded-full border border-white/10 bg-[#141126]/92 px-3 py-1.5 text-[11.5px] text-slate-300 shadow-xl backdrop-blur-md">
-        <span className="hidden sm:inline">Double-click a card to write ·</span>
-        <span className="hidden sm:inline">hover it and press + to grow the tree ·</span>
-        <span>drag canvas to pan, scroll to zoom</span>
+    <>
+      {open && <div className="fixed inset-0 z-30" onClick={() => setOpen(false)} aria-hidden />}
+      <div className="absolute bottom-5 left-3 z-40">
+        <AnimatePresence>
+          {open && (
+            <motion.div
+              key="switcher"
+              initial={{ opacity: 0, y: 8, scale: 0.97 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: 8, scale: 0.97 }}
+              transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
+              className="absolute bottom-12 left-0 w-[292px] overflow-hidden rounded-2xl border border-white/10 bg-[#100d1d]/95 shadow-2xl backdrop-blur-xl"
+            >
+              <div className="flex items-center gap-2 border-b border-white/10 px-3 py-2">
+                <span className="text-[12px] font-bold text-slate-100">Your maps</span>
+                <span className="rounded-full border border-white/10 bg-white/5 px-1.5 py-px text-[10px] font-semibold tabular-nums text-slate-400">
+                  {maps?.length ?? '…'}
+                </span>
+                <div className="flex-1" />
+                <button
+                  type="button"
+                  onClick={() => setDir(dir === 'asc' ? 'desc' : 'asc')}
+                  title={dir === 'asc' ? 'Sorted A → Z — click to flip' : 'Sorted Z → A — click to flip'}
+                  className="rounded-full border border-white/10 bg-white/5 px-2 py-0.5 text-[10px] font-bold tracking-wide text-slate-300 transition hover:border-violet-400/50 hover:text-violet-200"
+                >
+                  {dir === 'asc' ? 'A→Z' : 'Z→A'}
+                </button>
+              </div>
+              <div className="story-scroll max-h-[300px] overflow-y-auto p-1.5">
+                {loading && !maps && (
+                  <p className="px-2 py-5 text-center text-[12px] text-slate-500">Loading your maps…</p>
+                )}
+                {error && (
+                  <div className="px-2 py-4 text-center">
+                    <p className="mb-2 text-[11.5px] text-rose-300">{error}</p>
+                    <button
+                      type="button"
+                      onClick={load}
+                      className="rounded-lg border border-white/15 bg-white/5 px-3 py-1 text-[11px] text-slate-200 transition hover:bg-white/10"
+                    >
+                      Retry
+                    </button>
+                  </div>
+                )}
+                {maps && sorted.length === 0 && (
+                  <p className="px-2 py-5 text-center text-[12px] text-slate-500">No maps yet.</p>
+                )}
+                {maps &&
+                  sorted.map((m) => {
+                    const current = m.id === mapId;
+                    return (
+                      <button
+                        key={m.id}
+                        type="button"
+                        onClick={() => switchTo(m.id)}
+                        title={current ? 'You are here' : `Open “${m.name || 'Untitled Story'}”`}
+                        className={`flex w-full items-center gap-2 rounded-xl px-2.5 py-2 text-left transition ${
+                          current ? 'bg-violet-400/[0.13] text-violet-100' : 'text-slate-200 hover:bg-white/[0.06]'
+                        }`}
+                      >
+                        <span
+                          className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-lg ${
+                            current ? 'bg-violet-400/20 text-violet-200' : 'bg-white/5 text-slate-400'
+                          }`}
+                        >
+                          <FolderOpen size={12} />
+                        </span>
+                        <span className="min-w-0 flex-1 truncate text-[12px] font-medium">
+                          {m.name || 'Untitled Story'}
+                        </span>
+                        <span className="shrink-0 rounded-full bg-white/5 px-1.5 py-px text-[9.5px] font-semibold tabular-nums text-slate-400">
+                          {m.nodeCount} cards
+                        </span>
+                        {current && <Check size={13} className="shrink-0 text-violet-300" />}
+                      </button>
+                    );
+                  })}
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
         <button
           type="button"
-          onClick={() => setRulesOpen(true)}
-          title="Open the rule book"
-          className="ml-1 flex h-6 w-6 items-center justify-center rounded-full text-violet-300 transition hover:bg-white/10"
+          onClick={() => setOpen((v) => !v)}
+          title="Switch between your maps"
+          aria-expanded={open}
+          className={`flex h-10 max-w-[240px] items-center gap-2 rounded-full border px-3 text-slate-200 shadow-xl backdrop-blur-md transition ${
+            open
+              ? 'border-violet-400/60 bg-violet-400/15'
+              : 'border-white/10 bg-[#141126]/92 hover:border-white/30 hover:bg-[#1a1630]/92'
+          }`}
         >
-          <BookOpenText size={13} />
-        </button>
-        <button
-          type="button"
-          onClick={() => {
-            setOpen(false);
-            try {
-              localStorage.setItem('sl-hint-dismissed', '1');
-            } catch {
-              /* noop */
-            }
-          }}
-          className="flex h-6 w-6 items-center justify-center rounded-full text-slate-400 transition hover:bg-white/10 hover:text-white"
-          title="Dismiss"
-        >
-          <X size={13} />
+          <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-violet-400/15 text-violet-200">
+            <FolderOpen size={13} />
+          </span>
+          <span className="min-w-0 truncate text-[12px] font-semibold">{mapName || 'Maps'}</span>
+          <ChevronUp size={14} className={`shrink-0 text-slate-400 transition-transform ${open ? 'rotate-180' : ''}`} />
         </button>
       </div>
-      <RulesSheet open={rulesOpen} onClose={() => setRulesOpen(false)} />
-    </div>
+    </>
   );
 }
 
@@ -219,7 +336,7 @@ export function EditorView({ mapId, onExit }: { mapId: string; onExit: () => voi
       <TopBar onExit={onExit} />
       <Inspector />
       <HistoryPanel />
-      <HintPill />
+      <MapSwitcher />
     </div>
   );
 }
