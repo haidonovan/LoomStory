@@ -18,15 +18,15 @@ function AuroraBackdrop() {
   return (
     <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden" aria-hidden>
       <div
-        className="absolute -left-40 -top-40 h-[540px] w-[540px] rounded-full opacity-25 blur-3xl"
+        className="aurora-blob absolute -left-40 -top-40 h-[540px] w-[540px] rounded-full opacity-30 blur-3xl"
         style={{ background: 'radial-gradient(circle, rgba(167,139,250,.5), transparent 65%)' }}
       />
       <div
-        className="absolute -bottom-48 right-[-160px] h-[560px] w-[560px] rounded-full opacity-[0.17] blur-3xl"
+        className="aurora-blob absolute -bottom-48 right-[-160px] h-[560px] w-[560px] rounded-full opacity-[0.22] blur-3xl"
         style={{ background: 'radial-gradient(circle, rgba(34,211,238,.5), transparent 65%)' }}
       />
       <div
-        className="absolute left-[38%] top-[16%] h-[420px] w-[420px] rounded-full opacity-[0.13] blur-3xl"
+        className="aurora-blob absolute left-[38%] top-[16%] h-[420px] w-[420px] rounded-full opacity-[0.17] blur-3xl"
         style={{ background: 'radial-gradient(circle, rgba(251,113,133,.55), transparent 65%)' }}
       />
     </div>
@@ -210,6 +210,8 @@ export function EditorView({ mapId, onExit }: { mapId: string; onExit: () => voi
   return (
     <div className="relative isolate h-full overflow-hidden">
       <AuroraBackdrop />
+      {/* cinematic vignette above the backdrop / custom background, below the canvas */}
+      <div className="story-vignette pointer-events-none absolute inset-0 z-[15]" aria-hidden />
       <CanvasBackgroundLayer />
       <div className="relative z-20 h-full">
         <Canvas />
