@@ -151,7 +151,7 @@ export function BackgroundSettings({ open, onClose }: { open: boolean; onClose: 
           )}
 
           {error && <p role="alert" className="text-[11px] text-rose-300">{error}</p>}
-          <p className="text-[9px] leading-relaxed text-slate-500">For URLs, paste the direct image or video file address (a webpage link will not work). Local files and URLs are temporary in this tab and are not saved with the map; video plays muted behind the nodes.</p>
+          <p className="text-[9px] leading-relaxed text-slate-500">For URLs, paste the direct image or video file address (a webpage link will not work). Image and video URLs are remembered for this map on this device, even after you close the tab; uploaded files last for this session only. Video plays muted behind the nodes.</p>
         </div>
 
         <footer className="mt-5 flex justify-end">

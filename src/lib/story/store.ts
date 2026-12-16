@@ -1,4 +1,4 @@
-'use client';
+'use client'
 
 // ---------------------------------------------------------------------------
 // The editor store. Owns the canonical tree data, the React Flow node/edge
@@ -170,6 +170,36 @@ function dataWithGuidance(
 
 function easeOutCubic(t: number) {
   return 1 - Math.pow(1 - t, 3);
+}
+
+// ----- canvas background persistence (per map, per device) ------------------
+
+const bgKey = (mapId: string) => `storyloom:bg:${mapId}`;
+
+function readStoredBackground(mapId: string): CanvasBackground | null {
+  try {
+    if (typeof window === 'undefined') return null;
+    const raw = window.localStorage.getItem(bgKey(mapId));
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as CanvasBackground;
+    if (!parsed || typeof parsed.src !== 'string' || !parsed.src) return null;
+    // blob: URLs only live for the current tab session — never restore them.
+    if (parsed.src.startsWith('blob:')) return null;
+    return parsed;
+  } catch {
+    return null;
+  }
+}
+
+function writeStoredBackground(mapId: string, bg: CanvasBackground | null) {
+  try {
+    if (typeof window === 'undefined') return;
+    const key = bgKey(mapId);
+    if (!bg || bg.src.startsWith('blob:')) window.localStorage.removeItem(key);
+    else window.localStorage.setItem(key, JSON.stringify(bg));
+  } catch {
+    /* private mode / quota — ignore */
+  }
 }
 
 export const useStoryStore = create<StoryState>((set, get) => {
@@ -393,7 +423,7 @@ export const useStoryStore = create<StoryState>((set, get) => {
       set({
         mapId: map.id,
         mapName: map.name,
-        canvasBackground: null,
+        canvasBackground: readStoredBackground(map.id),
         data,
         rootId: root?.id ?? null,
         selectedId: null,
@@ -518,6 +548,8 @@ export const useStoryStore = create<StoryState>((set, get) => {
 
     setCanvasBackground: (canvasBackground) => {
       set({ canvasBackground });
+      const { mapId } = get();
+      if (mapId) writeStoredBackground(mapId, canvasBackground);
     },
 
     select: (id) => {
@@ -800,7 +832,7 @@ export function isPluralP(type: StoryNode['type']) {
   return isPType(type);
 }
 
-export function siblingCountOf(data: Record<string, StoryNode>, id: string): number {
+export function siblingCountOf(data: Record<string, StoryNode>, id: string): string | number {
   const n = data[id];
   if (!n) return 0;
   return siblingsOf(data, n.parentId ?? '').length;
