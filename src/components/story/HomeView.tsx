@@ -153,15 +153,15 @@ export function HomeView({ onOpen }: { onOpen: (id: string) => void }) {
       {/* aurora */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden>
         <div
-          className="absolute -left-44 -top-44 h-[560px] w-[560px] rounded-full opacity-30 blur-3xl"
+          className="aurora-blob absolute -left-44 -top-44 h-[560px] w-[560px] rounded-full opacity-30 blur-3xl"
           style={{ background: 'radial-gradient(circle, rgba(167,139,250,.55), transparent 65%)' }}
         />
         <div
-          className="absolute -right-40 top-24 h-[520px] w-[520px] rounded-full opacity-20 blur-3xl"
+          className="aurora-blob absolute -right-40 top-24 h-[520px] w-[520px] rounded-full opacity-20 blur-3xl"
           style={{ background: 'radial-gradient(circle, rgba(34,211,238,.5), transparent 65%)' }}
         />
         <div
-          className="absolute bottom-[-180px] left-[30%] h-[520px] w-[520px] rounded-full opacity-[0.16] blur-3xl"
+          className="aurora-blob absolute bottom-[-180px] left-[30%] h-[520px] w-[520px] rounded-full opacity-[0.16] blur-3xl"
           style={{ background: 'radial-gradient(circle, rgba(251,113,133,.5), transparent 65%)' }}
         />
       </div>
@@ -171,7 +171,7 @@ export function HomeView({ onOpen }: { onOpen: (id: string) => void }) {
           <span className="mb-4 inline-flex items-center gap-1.5 rounded-full border border-violet-400/25 bg-violet-400/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-violet-200">
             <Feather size={12} /> For novelists
           </span>
-          <h1 className="text-4xl font-extrabold tracking-tight text-white sm:text-5xl">
+          <h1 className="text-4xl font-extrabold tracking-tight text-white drop-shadow-[0_0_28px_rgba(167,139,250,0.35)] sm:text-5xl">
             Story
             <span className="bg-gradient-to-r from-violet-300 via-fuchsia-300 to-cyan-300 bg-clip-text text-transparent">
               loom
@@ -247,7 +247,7 @@ export function HomeView({ onOpen }: { onOpen: (id: string) => void }) {
           ].map((f) => (
             <div
               key={f.title}
-              className="rounded-2xl border border-white/10 bg-white/[0.04] p-4 backdrop-blur-sm"
+              className="rounded-2xl border border-white/10 bg-white/[0.04] p-4 backdrop-blur-sm transition-colors duration-200 hover:border-white/20 hover:bg-white/[0.06]"
             >
               <span
                 className="mb-2.5 flex h-8 w-8 items-center justify-center rounded-xl"
@@ -300,7 +300,7 @@ export function HomeView({ onOpen }: { onOpen: (id: string) => void }) {
                   onClick={() => onOpen(m.id)}
                 >
                   <div
-                    className={`mb-3 flex h-[64px] items-center justify-center rounded-xl bg-gradient-to-br ${CARD_GRADIENTS[i % CARD_GRADIENTS.length]}`}
+                    className={`mb-3 flex h-[64px] items-center justify-center rounded-xl bg-gradient-to-br ${CARD_GRADIENTS[i % CARD_GRADIENTS.length]} transition-transform duration-300 group-hover:scale-[1.02]`}
                   >
                     <Network size={26} className="text-white/85" strokeWidth={1.6} />
                   </div>

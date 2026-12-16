@@ -523,39 +523,49 @@ function GuidanceNodeCard({ node }: { node: StoryNode }) {
       onClick={(e) => e.stopPropagation()}
     >
       <Handle type="target" position={Position.Left} isConnectable={false} style={{ left: -5, top: '50%' }} />
-      <div className="overflow-hidden rounded-[18px] border border-slate-200 bg-gradient-to-b from-white to-slate-50 p-3 text-slate-900 shadow-[0_18px_48px_rgba(15,23,42,.18)]">
-        <div className={`flex items-center gap-2.5 ${editing ? 'mb-4 border-b border-slate-200 pb-3' : ''}`}>
+      <div className="overflow-hidden rounded-[18px] border border-amber-300/25 bg-[#16132a]/95 p-3 text-slate-100 shadow-[0_18px_48px_rgba(0,0,0,.5),0_0_24px_rgba(251,191,36,.07)] backdrop-blur-md">
+        {/* accent bar — same motif as the dark cards */}
+        <div className="pointer-events-none absolute left-0 top-3 bottom-3 w-[3px] rounded-full bg-gradient-to-b from-amber-300 to-amber-300/10" />
+        <div className={`flex items-center gap-2.5 ${editing ? 'mb-4 border-b border-white/10 pb-3' : ''}`}>
+          <div className="flex shrink-0 items-center gap-1.5">
+            <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-amber-300/15 text-amber-200">
+              <Target size={13} strokeWidth={2.2} />
+            </span>
+            <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-violet-400/15 text-violet-200">
+              <ClipboardPaste size={13} strokeWidth={2.2} />
+            </span>
+          </div>
           <div className="min-w-0 flex-1">
-            <p className="text-[12px] font-bold text-slate-900">🎯 Goal &amp; 📝 Condition</p>
-            <p className="truncate text-[10px] text-slate-500">{owner.text.split(/\r?\n/, 1)[0]}</p>
+            <p className="text-[12px] font-bold text-slate-100">Goal &amp; Condition</p>
+            <p className="truncate text-[10px] text-slate-400">{owner.text.split(/\r?\n/, 1)[0]}</p>
           </div>
           {editing ? (
-            <button type="button" onClick={() => setEditing(false)} title="Close writing tools" aria-label="Close writing tools" className="flex h-8 w-8 items-center justify-center rounded-lg text-slate-500 transition hover:bg-slate-200 hover:text-slate-800"><X size={15} /></button>
+            <button type="button" onClick={() => setEditing(false)} title="Close writing tools" aria-label="Close writing tools" className="flex h-8 w-8 items-center justify-center rounded-lg text-slate-400 transition hover:bg-white/10 hover:text-slate-100"><X size={15} /></button>
           ) : (
-            <button type="button" onClick={() => setEditing(true)} title="Write notes or edit checklist" aria-label="Open writing and checklist" className="flex h-8 w-8 items-center justify-center rounded-lg bg-violet-600 text-white shadow-sm transition hover:bg-violet-700"><Pencil size={14} /></button>
+            <button type="button" onClick={() => setEditing(true)} title="Write notes or edit checklist" aria-label="Open writing and checklist" className="flex h-8 w-8 items-center justify-center rounded-lg bg-amber-300/20 text-amber-100 shadow-sm transition hover:bg-amber-300/30"><Pencil size={14} /></button>
           )}
         </div>
         {editing && <>
         <div className="grid gap-3">
-          <section className="rounded-xl border border-amber-200 bg-amber-50/80 p-3">
-            <h4 className="mb-2 text-[10px] font-bold uppercase tracking-[0.12em] text-amber-800">Goal</h4>
-            <label className="flex cursor-pointer items-start gap-2.5 text-[11px] leading-relaxed text-slate-800">
+          <section className="rounded-xl border border-amber-300/25 bg-amber-300/[0.08] p-3">
+            <h4 className="mb-2 text-[10px] font-bold uppercase tracking-[0.12em] text-amber-300">Goal</h4>
+            <label className="flex cursor-pointer items-start gap-2.5 text-[11px] leading-relaxed text-slate-200">
             <input
               type="checkbox"
               checked={!!owner.goalChecked}
               onChange={(e) => patchNode(owner.id, { goalChecked: e.target.checked })}
               aria-label={`Complete goal: ${owner.goal}`}
-              className="mt-0.5 h-4 w-4 shrink-0 accent-amber-600"
+              className="mt-0.5 h-4 w-4 shrink-0 accent-amber-400"
             />
-              <span><span className="mr-1 font-semibold">1.</span>{owner.goal}</span>
+              <span className={owner.goalChecked ? 'text-slate-500 line-through' : ''}><span className="mr-1 font-semibold">1.</span>{owner.goal}</span>
             </label>
           </section>
-          <section className="rounded-xl border border-violet-100 bg-violet-50/70 p-3">
-            <h4 className="mb-2 text-[10px] font-bold uppercase tracking-[0.12em] text-violet-700">Condition</h4>
+          <section className="rounded-xl border border-violet-400/25 bg-violet-400/[0.08] p-3">
+            <h4 className="mb-2 text-[10px] font-bold uppercase tracking-[0.12em] text-violet-300">Condition</h4>
             <ol className="space-y-2">
               {conditionItems.map((item, index) => (
-                <li key={`${index}-${item}`} className="flex items-start gap-2 text-[11px] leading-relaxed text-slate-700">
-                  <span className="w-4 shrink-0 pt-px text-right text-[10px] font-semibold text-violet-700">{index + 1}.</span>
+                <li key={`${index}-${item}`} className="flex items-start gap-2 text-[11px] leading-relaxed text-slate-300">
+                  <span className="w-4 shrink-0 pt-px text-right text-[10px] font-semibold text-violet-300">{index + 1}.</span>
                   <input
                     type="checkbox"
                     checked={owner.conditionChecks?.[index] ?? false}
@@ -565,23 +575,23 @@ function GuidanceNodeCard({ node }: { node: StoryNode }) {
                       patchNode(owner.id, { conditionChecks: checks });
                     }}
                     aria-label={`Complete condition ${index + 1}: ${item}`}
-                    className="mt-0.5 h-3.5 w-3.5 shrink-0 accent-violet-600"
+                    className="mt-0.5 h-3.5 w-3.5 shrink-0 accent-violet-400"
                   />
-                  <span className={owner.conditionChecks?.[index] ? 'text-slate-400 line-through' : ''}>{item}</span>
+                  <span className={owner.conditionChecks?.[index] ? 'text-slate-500 line-through' : ''}>{item}</span>
                 </li>
               ))}
               {checklist.map((item, index) => (
-                <li key={item.id} className="flex items-start gap-2 text-[11px] leading-relaxed text-slate-700">
-                  <span className="w-4 shrink-0 pt-px text-right text-[10px] font-semibold text-violet-700">{conditionItems.length + index + 1}.</span>
+                <li key={item.id} className="flex items-start gap-2 text-[11px] leading-relaxed text-slate-300">
+                  <span className="w-4 shrink-0 pt-px text-right text-[10px] font-semibold text-violet-300">{conditionItems.length + index + 1}.</span>
                   <input
                     type="checkbox"
                     checked={item.checked}
                     onChange={(e) => saveChecklist(checklist.map((current) => current.id === item.id ? { ...current, checked: e.target.checked } : current))}
                     aria-label={`Complete condition ${conditionItems.length + index + 1}: ${item.text}`}
-                    className="mt-0.5 h-3.5 w-3.5 shrink-0 accent-violet-600"
+                    className="mt-0.5 h-3.5 w-3.5 shrink-0 accent-violet-400"
                   />
-                  <span className={`min-w-0 flex-1 ${item.checked ? 'text-slate-400 line-through' : ''}`}>{item.text}</span>
-                  <button type="button" onClick={() => saveChecklist(checklist.filter((current) => current.id !== item.id))} aria-label={`Remove condition: ${item.text}`} className="nodrag nopan flex h-5 w-5 shrink-0 items-center justify-center rounded text-slate-400 transition hover:bg-rose-50 hover:text-rose-600"><Trash2 size={10} /></button>
+                  <span className={`min-w-0 flex-1 ${item.checked ? 'text-slate-500 line-through' : ''}`}>{item.text}</span>
+                  <button type="button" onClick={() => saveChecklist(checklist.filter((current) => current.id !== item.id))} aria-label={`Remove condition: ${item.text}`} className="nodrag nopan flex h-5 w-5 shrink-0 items-center justify-center rounded text-slate-400 transition hover:bg-rose-400/15 hover:text-rose-300"><Trash2 size={10} /></button>
                 </li>
               ))}
             </ol>
@@ -603,14 +613,14 @@ function GuidanceNodeCard({ node }: { node: StoryNode }) {
                     }}
                     placeholder="Add a condition"
                     aria-label="Add a condition"
-                    className="nodrag nopan pointer-events-auto select-text h-8 min-w-0 flex-1 rounded-lg border border-slate-300 bg-white px-2.5 text-[10px] text-slate-800 outline-none placeholder:text-slate-400 focus:border-violet-400 focus:ring-2 focus:ring-violet-100"
+                    className="nodrag nopan pointer-events-auto select-text h-8 min-w-0 flex-1 rounded-lg border border-white/15 bg-white/5 px-2.5 text-[10px] text-slate-100 outline-none placeholder:text-slate-500 focus:border-violet-300/60 focus:ring-2 focus:ring-violet-400/20"
                   />
                   <button
                     type="button"
                     onClick={addManualItem}
                     disabled={!newItem.trim()}
                     aria-label="Add condition"
-                    className="nodrag nopan flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-slate-800 text-white transition hover:bg-slate-700 disabled:cursor-not-allowed disabled:opacity-40"
+                    className="nodrag nopan flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-violet-500 text-white transition hover:bg-violet-400 disabled:cursor-not-allowed disabled:opacity-40"
                   >
                     <Plus size={12} />
                   </button>
@@ -621,7 +631,7 @@ function GuidanceNodeCard({ node }: { node: StoryNode }) {
                   onClick={() => setAddingCondition(true)}
                   title="Write a condition"
                   aria-label="Write a condition"
-                  className="nodrag nopan flex h-6 w-6 items-center justify-center rounded-lg text-slate-500 transition hover:bg-violet-100 hover:text-violet-700"
+                  className="nodrag nopan flex h-6 w-6 items-center justify-center rounded-lg text-slate-500 transition hover:bg-violet-400/15 hover:text-violet-200"
                 >
                   <Pencil size={13} />
                 </button>

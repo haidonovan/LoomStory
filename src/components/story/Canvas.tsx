@@ -112,7 +112,7 @@ function FlowInner() {
         variant={BackgroundVariant.Dots}
         gap={26}
         size={1.4}
-        color="rgba(167,139,250,0.16)"
+        color="rgba(167,139,250,0.22)"
         bgColor="transparent"
       />
       {minimapOpen && (

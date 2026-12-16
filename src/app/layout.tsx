@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { Toaster } from "@/components/ui/toaster";
@@ -29,13 +29,22 @@ export const metadata: Metadata = {
   },
 };
 
+// The whole app is a dark experience — tell the browser so the mobile
+// address bar / overscroll areas match instead of flashing white.
+export const viewport: Viewport = {
+  themeColor: "#0b0913",
+  colorScheme: "dark",
+};
+
 export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    // `dark` flips the shadcn/ui semantic tokens (toasts, popovers, rings…)
+    // to their dark values so nothing renders light-on-dark by accident.
+    <html lang="en" suppressHydrationWarning className="dark">
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased bg-background text-foreground`}
       >

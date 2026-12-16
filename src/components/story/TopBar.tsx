@@ -54,6 +54,12 @@ export function TopBar({ onExit }: { onExit: () => void }) {
 
   return (
     <div className="absolute inset-x-0 top-0 z-40 flex h-14 items-center gap-2 border-b border-white/5 bg-[#0b0913]/85 px-3 backdrop-blur-xl">
+      <span
+        title="Storyloom"
+        className="mr-0.5 hidden h-7 w-7 shrink-0 select-none items-center justify-center rounded-lg bg-gradient-to-br from-violet-400 via-fuchsia-400 to-cyan-300 text-[13px] font-black text-[#0b0913] shadow-lg shadow-fuchsia-500/25 sm:flex"
+      >
+        S
+      </span>
       <button
         type="button"
         onClick={onExit}
